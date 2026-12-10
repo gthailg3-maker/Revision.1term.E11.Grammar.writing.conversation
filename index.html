@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Học Kì I – Tiếng Anh 11 (Global Success · 150 Câu)</title>
+
+  <!-- Google Fonts: Inter for clean Vietnamese & English readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for cheerful synthesized sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(15, 23, 42, 0.06)',
+            card: '0 4px 16px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-white to-indigo-50 text-slate-800 font-sans min-h-screen antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home Button -->
+      <button
+        id="btn-home-logo"
+        onclick="goHome()"
+        class="flex items-center gap-3 text-left group focus:outline-none rounded-2xl p-1 -m-1 transition hover:opacity-90"
+        title="Về trang chủ"
+      >
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+          <!-- Book SVG Icon -->
+          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">
+            TIẾNG ANH 11 <span class="hidden sm:inline text-indigo-600">· GLOBAL SUCCESS</span>
+          </h1>
+          <p id="header-student-sub" class="text-xs sm:text-sm font-semibold text-slate-500">
+            Ôn tập Học kì I · Units 1–5 · 150 câu
+          </p>
+        </div>
+      </button>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Active Study Timer Pill -->
+        <div
+          id="header-timer-pill"
+          class="hidden items-center gap-1.5 bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2 rounded-2xl text-xs sm:text-sm font-extrabold"
+          title="Thời gian thực học sinh đang mở màn hình ôn tập (tự tạm dừng khi rời tab)"
+        >
+          <span>⏱</span>
+          <span id="live-total-timer">00:00</span>
+        </div>
+
+        <!-- Overall Score Pill -->
+        <button
+          id="btn-header-score"
+          onclick="openReportModal()"
+          class="hidden items-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 px-3 py-2 rounded-2xl text-sm sm:text-base font-bold transition shadow-sm"
+          title="Xem bảng điểm chi tiết"
+        >
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="header-score-text">0/150 đúng</span>
+        </button>
+
+        <!-- Font Size Toggle -->
+        <button
+          id="btn-font-toggle"
+          onclick="toggleFontSize()"
+          class="p-2.5 sm:px-3.5 sm:py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm sm:text-base transition border border-slate-200"
+          title="Đổi cỡ chữ to / rất to"
+        >
+          A+
+        </button>
+
+        <!-- Sound Toggle -->
+        <button
+          id="btn-sound-toggle"
+          onclick="toggleSound()"
+          class="p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition"
+          title="Bật / Tắt âm thanh vui nhộn"
+          aria-label="Bật hoặc tắt âm thanh"
+        >
+          <svg id="icon-sound-on" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 sm:w-6 sm:h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-root" class="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-20">
+    <!-- Dynamic Views Rendered Here by JavaScript -->
+  </main>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-box" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-semibold text-base flex items-center gap-2.5 max-w-[92vw]">
+      <span id="toast-msg">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL (NO ALERT / CONFIRM) ==================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-card" class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 p-5 sm:p-7">
+      <!-- Modal Content Injected Dynamically -->
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 0. CẤU HÌNH KẾT NỐI GOOGLE SHEET (GIÁO VIÊN DÁN LINK WEB APP VÀO ĐÂY)
+     * =========================================================================
+     * Sau khi triển khai Google Apps Script theo tệp hướng dẫn, bạn hãy dán
+     * đường link Web App (có dạng https://script.google.com/macros/s/.../exec)
+     * vào giữa cặp dấu ngoặc kép bên dưới rồi lưu tệp HTML này gửi cho học sinh.
+     */
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzkpbAHWJaIp2bOy-Wyf5lGzhPE8314Lh6YT2IOkGQ9RhedCYTKghYrmkZCk1H_SPTGaA/exec";
+
+    /**
+     * =========================================================================
+     * 1. FULL DATASET: 5 UNITS × 30 QUESTIONS = 150 QUESTIONS (EXACT & VERIFIED)
+     * =========================================================================
+     */
+    const UNITS_DATA = [
+      // ===================== UNIT 1 =====================
+      {
+        id: 1,
+        code: 'UNIT 1',
+        titleEn: 'A LONG AND HEALTHY LIFE',
+        titleVi: 'Sống lâu và khỏe mạnh',
+        emoji: '🥗',
+        theme: {
+          badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          gradient: 'from-emerald-500 to-teal-500',
+          softBg: 'bg-emerald-50',
+          border: 'border-emerald-200',
+          text: 'text-emerald-700',
+          ring: 'focus:ring-emerald-400',
+          btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+          bar: 'bg-emerald-500'
+        },
+        summary: {
+          grammar: 'Quá khứ đơn: S + V2/V-ed, dùng với mốc quá khứ đã kết thúc (last week, yesterday). Hiện tại hoàn thành: S + have/has + V3/V-ed, dùng cho trải nghiệm hoặc việc kéo dài đến hiện tại. Since + mốc, for + khoảng thời gian.',
+          everyday: 'Shall I help you carry that? — Yes, please. / Thanks, but I can manage.',
+          writing: 'Tin nhắn 35–45 từ: lời chào → phản hồi → xác nhận hoặc hỏi thêm → lời kết. Luyện viết lời đáp nhận lời mời tham gia buổi nấu ăn lành mạnh.'
+        },
+        questions: [
+          { id: 'u1_q1', num: 'Câu 1', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Last Saturday, our class ________________ a talk on healthy eating.',
+            options: [{k:'A', t:'has attended'}, {k:'B', t:'attends'}, {k:'C', t:'will attend'}, {k:'D', t:'attended'}],
+            answer: 'D'
+          },
+          { id: 'u1_q2', num: 'Câu 2', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'I ________________ three glasses of water so far today.',
+            options: [{k:'A', t:'am drink'}, {k:'B', t:'had drank'}, {k:'C', t:'have drunk'}, {k:'D', t:'drank yesterday'}],
+            answer: 'C'
+          },
+          { id: 'u1_q3', num: 'Câu 3', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Mai has followed her exercise plan ________________ six weeks.',
+            options: [{k:'A', t:'last'}, {k:'B', t:'for'}, {k:'C', t:'since'}, {k:'D', t:'ago'}],
+            answer: 'B'
+          },
+          { id: 'u1_q4', num: 'Câu 4', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Which sentence asks about life experience without naming a finished time?',
+            options: [
+              {k:'A', t:'Have you ever tried yoga?'},
+              {k:'B', t:'Did you go jogging yesterday?'},
+              {k:'C', t:'Do you swim on Fridays?'},
+              {k:'D', t:'Are you cooking now?'}
+            ],
+            answer: 'A'
+          },
+          { id: 'u1_q5', num: 'Câu 5', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Tom first joined the gym in June. Which expression means “from June until now”?',
+            options: [{k:'A', t:'for June'}, {k:'B', t:'June ago'}, {k:'C', t:'last June'}, {k:'D', t:'since June'}],
+            answer: 'D'
+          },
+          { id: 'u1_q6', num: 'Câu 6', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'since last autumn',
+            options: [{k:'A', t:'mốc thời gian'}, {k:'B', t:'khoảng thời gian'}, {k:'C', t:'một lời đề nghị'}],
+            answer: 'A'
+          },
+          { id: 'u1_q7', num: 'Câu 7', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'for nearly a month',
+            options: [{k:'A', t:'mốc thời gian'}, {k:'B', t:'một lời từ chối'}, {k:'C', t:'khoảng thời gian'}],
+            answer: 'C'
+          },
+          { id: 'u1_q8', num: 'Câu 8', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'Thanks, but I can manage.',
+            options: [{k:'A', t:'xin phép'}, {k:'B', t:'từ chối giúp đỡ lịch sự'}, {k:'C', t:'chấp nhận giúp đỡ'}],
+            answer: 'B'
+          },
+          { id: 'u1_q9', num: 'Câu 9', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'My sister ________________ (start) a food diary two days ago.',
+            answers: ['started'],
+            displayAnswer: 'started'
+          },
+          { id: 'u1_q10', num: 'Câu 10', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: "So far, I ________________ (complete) all five workouts on this week's plan.",
+            answers: ['have completed', "'ve completed"],
+            displayAnswer: 'have completed'
+          },
+          { id: 'u1_q11', num: 'Câu 11', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (you / ever / try) a meat-free meal?',
+            answers: ['Have you ever tried'],
+            displayAnswer: 'Have you ever tried'
+          },
+          { id: 'u1_q12', num: 'Câu 12', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'I ________________ (not / eat) any sweets since Monday.',
+            answers: ['have not eaten', "haven't eaten"],
+            displayAnswer: "have not eaten / haven't eaten"
+          },
+          { id: 'u1_q13', num: 'Câu 13', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'The nurse ________________ my blood pressure yesterday.',
+            options: [{k:'A', t:'has checked'}, {k:'B', t:'was check'}, {k:'C', t:'checked'}],
+            answer: 'C'
+          },
+          { id: 'u1_q14', num: 'Câu 14', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'Our team has trained together ________________ January.',
+            options: [{k:'A', t:'ago'}, {k:'B', t:'since'}, {k:'C', t:'for'}],
+            answer: 'B'
+          },
+          { id: 'u1_q15', num: 'Câu 15', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'Linh ________________ two nutritious breakfasts so far this week.',
+            options: [{k:'A', t:'has prepared'}, {k:'B', t:'prepared last Sunday'}, {k:'C', t:'is prepares'}],
+            answer: 'A'
+          },
+          { id: 'u1_q16', num: 'Câu 16', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'An: Here, let me take it.'},
+              {k:'B', t:'An: Shall I carry your shopping bag?'},
+              {k:'C', t:'Mai: Yes, please. My wrist is sore.'}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u1_q17', num: 'Câu 17', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Linh: Thanks, but I can manage it myself.'},
+              {k:'B', t:'Ben: All right. Call me if you need me.'},
+              {k:'C', t:'Ben: That box looks heavy. Can I give you a hand?'}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u1_q18', num: 'Câu 18', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"Son: Sure. I'll start with the carrots."},
+              {k:'B', t:'Mum: Yes, please. Wash the carrots first.'},
+              {k:'C', t:'Son: Would you like me to wash the vegetables?'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u1_q19', num: 'Câu 19', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'Regular exercise can improve your <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">stamina</u>.',
+            options: [{k:'A', t:'weight'}, {k:'B', t:'endurance'}, {k:'C', t:'appetite'}, {k:'D', t:'height'}],
+            answer: 'B'
+          },
+          { id: 'u1_q20', num: 'Câu 20', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'The recipe uses <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">nutritious</u> ingredients.',
+            options: [{k:'A', t:'nourishing'}, {k:'B', t:'expensive'}, {k:'C', t:'artificial'}, {k:'D', t:'colourful'}],
+            answer: 'A'
+          },
+          { id: 'u1_q21', num: 'Câu 21', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'After two weeks, drinking water at lunch felt natural.'},
+              {k:'B', t:'Hoa wanted to cut down on sugary drinks.'},
+              {k:'C', t:'First, she replaced the soft drink at lunch with water.'}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u1_q22', num: 'Câu 22', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'At the end of each session, he wrote down what he had done.'},
+              {k:'B', t:'After a month, the notes showed how much he had improved.'},
+              {k:'C', t:'Minh decided to record his workouts.'}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u1_q23', num: 'Câu 23', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'After the event, we voted for the easiest dish to make at home.'},
+              {k:'B', t:'On Friday, each group brought one nutritious dish to share.'},
+              {k:'C', t:'Our class planned a healthy breakfast event.'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u1_q24', num: 'Câu 24', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'Mai joined a walking group in March. She ________________ with it ever since. Now she walks with the group every Saturday.',
+            options: [{k:'A', t:'has stayed'}, {k:'B', t:'stays yesterday'}, {k:'C', t:'will stay next year'}, {k:'D', t:'had stay'}],
+            answer: 'A'
+          },
+          { id: 'u1_q25', num: 'Câu 25', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'We began our water-drinking challenge on Tuesday. It is Friday now, and the challenge is still going. We have followed the plan ________________ Tuesday.',
+            options: [{k:'A', t:'for'}, {k:'B', t:'during'}, {k:'C', t:'ago'}, {k:'D', t:'since'}],
+            answer: 'D'
+          },
+          { id: 'u1_s1', num: 'Tổng hợp 1 · Câu 1', level: 'Tổng hợp', tag: 'Unit 1 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Our school ________________ (hold) a health fair last Friday.',
+            answers: ['held'],
+            displayAnswer: 'held'
+          },
+          { id: 'u1_s2', num: 'Tổng hợp 1 · Câu 2', level: 'Tổng hợp', tag: 'Unit 2 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: "Giving advice: You ________________ (should / listen) to your grandparents' reasons.",
+            answers: ['should listen'],
+            displayAnswer: 'should listen'
+          },
+          { id: 'u1_s3', num: 'Tổng hợp 1 · Câu 3', level: 'Tổng hợp', tag: 'Unit 3 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'The solar-powered station looks ________________ (impressive / impressively).',
+            answers: ['impressive'],
+            displayAnswer: 'impressive'
+          },
+          { id: 'u1_s4', num: 'Tổng hợp 1 · Câu 4', level: 'Tổng hợp', tag: 'Unit 4 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Binh enjoys ________________ (guide) visitors around the school.',
+            answers: ['guiding'],
+            displayAnswer: 'guiding'
+          },
+          { id: 'u1_s5', num: 'Tổng hợp 1 · Câu 5', level: 'Tổng hợp', tag: 'Unit 5 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: '________________ (inspire) by the talk, Lan joined a climate action project.',
+            answers: ['Inspired'],
+            displayAnswer: 'Inspired'
+          }
+        ]
+      },
+
+      // ===================== UNIT 2 =====================
+      {
+        id: 2,
+        code: 'UNIT 2',
+        titleEn: 'THE GENERATION GAP',
+        titleVi: 'Khoảng cách thế hệ',
+        emoji: '👨‍👩‍👧‍👦',
+        theme: {
+          badge: 'bg-amber-100 text-amber-800 border-amber-200',
+          gradient: 'from-amber-500 to-orange-500',
+          softBg: 'bg-amber-50',
+          border: 'border-amber-200',
+          text: 'text-amber-700',
+          ring: 'focus:ring-amber-400',
+          btn: 'bg-amber-600 hover:bg-amber-700 text-white',
+          bar: 'bg-amber-500'
+        },
+        summary: {
+          grammar: "Must + V: yêu cầu mạnh. Have/has to + V: nghĩa vụ do quy định hoặc hoàn cảnh. Should + V: lời khuyên. Mustn't: cấm. Don't/doesn't have to: không bắt buộc. Had to: nghĩa vụ quá khứ.",
+          everyday: "Is it OK if I stay a little longer? — Sure, go ahead. / I'm afraid you can't.",
+          writing: 'Bài luận nêu quan điểm 120–150 từ: nêu rõ đồng ý hay phản đối → hai lí do có giải thích → kết luận. Luyện viết về việc giới hạn thời gian dùng màn hình.'
+        },
+        questions: [
+          { id: 'u2_q1', num: 'Câu 1', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'The sign says “No phones”. You ________________ use your phone here.',
+            options: [{k:'A', t:'should'}, {k:'B', t:"mustn't"}, {k:'C', t:"don't have to"}, {k:'D', t:'have to'}],
+            answer: 'B'
+          },
+          { id: 'u2_q2', num: 'Câu 2', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Bringing a snack is optional. You ________________ bring one.',
+            options: [{k:'A', t:"don't have to"}, {k:'B', t:'must'}, {k:'C', t:"mustn't"}, {k:'D', t:'have to'}],
+            answer: 'A'
+          },
+          { id: 'u2_q3', num: 'Câu 3', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Which sentence gives advice rather than stating a rule?',
+            options: [
+              {k:'A', t:'You must show your ID.'},
+              {k:'B', t:'You have to return by nine.'},
+              {k:'C', t:"You mustn't leave this room."},
+              {k:'D', t:'You should listen before replying.'}
+            ],
+            answer: 'D'
+          },
+          { id: 'u2_q4', num: 'Câu 4', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'I ________________ help at home yesterday because my parents were both at work.',
+            options: [{k:'A', t:'must yesterday'}, {k:'B', t:'has to'}, {k:'C', t:'had to'}, {k:'D', t:'have to tomorrow'}],
+            answer: 'C'
+          },
+          { id: 'u2_q5', num: 'Câu 5', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Our home rule requires each person to do one chore. Linh ________________ do hers before dinner.',
+            options: [{k:'A', t:"doesn't have to"}, {k:'B', t:'has to'}, {k:'C', t:'have to'}, {k:'D', t:"mustn't"}],
+            answer: 'B'
+          },
+          { id: 'u2_q6', num: 'Câu 6', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'May I borrow your charger?',
+            options: [{k:'A', t:'cảnh báo'}, {k:'B', t:'xin phép'}, {k:'C', t:'khen ngợi'}],
+            answer: 'B'
+          },
+          { id: 'u2_q7', num: 'Câu 7', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'Sure, go ahead.',
+            options: [{k:'A', t:'cho phép'}, {k:'B', t:'bắt buộc'}, {k:'C', t:'khuyên bảo'}],
+            answer: 'A'
+          },
+          { id: 'u2_q8', num: 'Câu 8', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: "I'm afraid you can't tonight.",
+            options: [{k:'A', t:'đề nghị giúp'}, {k:'B', t:'diễn đạt chắc chắn'}, {k:'C', t:'từ chối cho phép'}],
+            answer: 'C'
+          },
+          { id: 'u2_q9', num: 'Câu 9', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'It was a requirement yesterday. We ________________ (have to / turn) off our phones.',
+            answers: ['had to turn'],
+            displayAnswer: 'had to turn'
+          },
+          { id: 'u2_q10', num: 'Câu 10', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: "Rewrite using SHOULD: It's a good idea to talk calmly. → You ________________ calmly.",
+            answers: ['should talk'],
+            displayAnswer: 'should talk'
+          },
+          { id: 'u2_q11', num: 'Câu 11', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'Use HAVE TO in the negative: Attending is optional. Mai ________________ attend.',
+            answers: ['does not have to', "doesn't have to"],
+            displayAnswer: "does not have to / doesn't have to"
+          },
+          { id: 'u2_q12', num: 'Câu 12', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: "Use MUST in the negative: The rule forbids opening someone else's messages. You ________________ them.",
+            answers: ['must not open', "mustn't open"],
+            displayAnswer: "must not open / mustn't open"
+          },
+          { id: 'u2_q13', num: 'Câu 13', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: "You ________________ share anyone's password. It is forbidden.",
+            options: [{k:'A', t:'must not'}, {k:'B', t:'do not have to'}, {k:'C', t:'had to'}],
+            answer: 'A'
+          },
+          { id: 'u2_q14', num: 'Câu 14', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: "You look stressed. You ________________ take a short break; that's my advice.",
+            options: [{k:'A', t:"mustn't"}, {k:'B', t:'had to'}, {k:'C', t:'should'}],
+            answer: 'C'
+          },
+          { id: 'u2_q15', num: 'Câu 15', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'We ________________ cook tonight because dinner is already prepared.',
+            options: [{k:'A', t:'have to'}, {k:'B', t:"don't have to"}, {k:'C', t:'must not'}],
+            answer: 'B'
+          },
+          { id: 'u2_q16', num: 'Câu 16', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Dad: Yes, as long as you finish your homework first.'},
+              {k:'B', t:"Lan: Thanks. I'll finish it before they arrive."},
+              {k:'C', t:'Lan: Is it all right if I invite two friends over?'}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u2_q17', num: 'Câu 17', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"Nam: I understand. I'll use my laptop instead."},
+              {k:'B', t:"Mum: I'm afraid you can't. I need it for work."},
+              {k:'C', t:'Nam: May I use your tablet for the group call?'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u2_q18', num: 'Câu 18', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Mai: Do you mind if I open the window?'},
+              {k:'B', t:"Mai: Thank you. It's getting warm in here."},
+              {k:'C', t:'Grandma: Not at all. Go ahead.'}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u2_q19', num: 'Câu 19', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'Try to respect a different <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">viewpoint</u>.',
+            options: [{k:'A', t:'rule'}, {k:'B', t:'permission'}, {k:'C', t:'habit'}, {k:'D', t:'perspective'}],
+            answer: 'D'
+          },
+          { id: 'u2_q20', num: 'Câu 20', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'The brothers had a brief <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">conflict</u> about sharing a room.',
+            options: [{k:'A', t:'celebration'}, {k:'B', t:'solution'}, {k:'C', t:'disagreement'}, {k:'D', t:'agreement'}],
+            answer: 'C'
+          },
+          { id: 'u2_q21', num: 'Câu 21', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'One evening, we discussed what everyone wanted from mealtimes.'},
+              {k:'B', t:'In the end, we agreed to leave our phones outside the dining room.'},
+              {k:'C', t:'Our family used to argue about phones at dinner.'}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u2_q22', num: 'Câu 22', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'That experience helped Nam question his assumption.'},
+              {k:'B', t:'Then he saw Grandpa using a video call to talk to an old friend.'},
+              {k:'C', t:'Nam thought his grandfather disliked all technology.'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u2_q23', num: 'Câu 23', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Lan and her parents disagreed about her curfew.'},
+              {k:'B', t:'After hearing both sides, the family agreed on a new time.'},
+              {k:'C', t:'Each person explained their concerns without interrupting.'}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u2_q24', num: 'Câu 24', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: "Our family provides tablets for research, but private messages are off-limits. We ________________ read another person's messages.",
+            options: [{k:'A', t:'are allowed to'}, {k:'B', t:'should always'}, {k:'C', t:'must not'}, {k:'D', t:"don't have to"}],
+            answer: 'C'
+          },
+          { id: 'u2_q25', num: 'Câu 25', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'Yesterday, our school required all students to put their phones in a box. Even students who did not plan to use their phones ________________ follow the rule.',
+            options: [{k:'A', t:"shouldn't"}, {k:'B', t:'had to'}, {k:'C', t:"didn't have to"}, {k:'D', t:'were allowed not to'}],
+            answer: 'B'
+          },
+          { id: 'u2_s1', num: 'Tổng hợp 2 · Câu 1', level: 'Tổng hợp', tag: 'Unit 1 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Since breakfast, I ________________ (drink) two bottles of water.',
+            answers: ['have drunk', "'ve drunk"],
+            displayAnswer: 'have drunk'
+          },
+          { id: 'u2_s2', num: 'Tổng hợp 2 · Câu 2', level: 'Tổng hợp', tag: 'Unit 2 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Use MUST NOT: Guests are forbidden to enter. They ________________ the room.',
+            answers: ['must not enter', "mustn't enter"],
+            displayAnswer: "must not enter / mustn't enter"
+          },
+          { id: 'u2_s3', num: 'Tổng hợp 2 · Câu 3', level: 'Tổng hợp', tag: 'Unit 3 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'I ________________ (believe) this route is the quickest.',
+            answers: ['believe'],
+            displayAnswer: 'believe'
+          },
+          { id: 'u2_s4', num: 'Tổng hợp 2 · Câu 4', level: 'Tổng hợp', tag: 'Unit 4 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Guests thanked us for ________________ (prepare) the displays.',
+            answers: ['preparing'],
+            displayAnswer: 'preparing'
+          },
+          { id: 'u2_s5', num: 'Tổng hợp 2 · Câu 5', level: 'Tổng hợp', tag: 'Unit 5 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: '________________ (carry) reusable cups, the pupils avoided disposable ones.',
+            answers: ['Carrying'],
+            displayAnswer: 'Carrying'
+          }
+        ]
+      },
+
+      // ===================== UNIT 3 =====================
+      {
+        id: 3,
+        code: 'UNIT 3',
+        titleEn: 'CITIES OF THE FUTURE',
+        titleVi: 'Thành phố tương lai',
+        emoji: '🌆',
+        theme: {
+          badge: 'bg-sky-100 text-sky-800 border-sky-200',
+          gradient: 'from-sky-500 to-blue-600',
+          softBg: 'bg-sky-50',
+          border: 'border-sky-200',
+          text: 'text-sky-700',
+          ring: 'focus:ring-sky-400',
+          btn: 'bg-sky-600 hover:bg-sky-700 text-white',
+          bar: 'bg-sky-500'
+        },
+        summary: {
+          grammar: 'Know, own, believe thường dùng ở dạng đơn. Think = cho rằng, còn think about có thể dùng tiếp diễn khi đang cân nhắc. Look, seem, sound, feel, become + tính từ khi miêu tả chủ ngữ.',
+          everyday: "I'm sure the new route will help. / I'm not sure whether it will open this year.",
+          writing: 'Bài viết ưu và nhược điểm: giới thiệu → lợi ích → bất lợi → nhận xét. Luyện viết về giao thông, tiện ích và quyền riêng tư trong thành phố thông minh.'
+        },
+        questions: [
+          { id: 'u3_q1', num: 'Câu 1', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'The new library looks ________________.',
+            options: [{k:'A', t:'modernly'}, {k:'B', t:'modernise'}, {k:'C', t:'modernity'}, {k:'D', t:'modern'}],
+            answer: 'D'
+          },
+          { id: 'u3_q2', num: 'Câu 2', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'I ________________ that the new metro will help reduce congestion.',
+            options: [{k:'A', t:'believing'}, {k:'B', t:'am believe'}, {k:'C', t:'believe'}, {k:'D', t:'am believing right now'}],
+            answer: 'C'
+          },
+          { id: 'u3_q3', num: 'Câu 3', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'The architect ________________ about a new design at the moment.',
+            options: [{k:'A', t:'is think'}, {k:'B', t:'is thinking'}, {k:'C', t:'thinks every Monday'}, {k:'D', t:'thinking'}],
+            answer: 'B'
+          },
+          { id: 'u3_q4', num: 'Câu 4', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'This plan sounds ________________.',
+            options: [{k:'A', t:'practical'}, {k:'B', t:'practically'}, {k:'C', t:'practice'}, {k:'D', t:'practise'}],
+            answer: 'A'
+          },
+          { id: 'u3_q5', num: 'Câu 5', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Which sentence uses look as an action verb?',
+            options: [
+              {k:'A', t:'The station looks clean.'},
+              {k:'B', t:'The street looks safe.'},
+              {k:'C', t:'The design looks modern.'},
+              {k:'D', t:'She looked carefully at the map.'}
+            ],
+            answer: 'D'
+          },
+          { id: 'u3_q6', num: 'Câu 6', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'I have no doubt that it will work.',
+            options: [{k:'A', t:'chưa chắc chắn'}, {k:'B', t:'xin phép'}, {k:'C', t:'chắc chắn'}],
+            answer: 'C'
+          },
+          { id: 'u3_q7', num: 'Câu 7', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: "I'm not sure whether the lift is working.",
+            options: [{k:'A', t:'đáp lại lời khen'}, {k:'B', t:'chưa chắc chắn'}, {k:'C', t:'cảnh báo chắc chắn'}],
+            answer: 'B'
+          },
+          { id: 'u3_q8', num: 'Câu 8', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'The pavement looks uneven.',
+            options: [{k:'A', t:'look nối chủ ngữ với tính từ'}, {k:'B', t:'look chỉ hành động nhìn'}, {k:'C', t:'mệnh đề phân từ'}],
+            answer: 'A'
+          },
+          { id: 'u3_q9', num: 'Câu 9', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'The city ________________ (own) the electric buses it runs.',
+            answers: ['owns'],
+            displayAnswer: 'owns'
+          },
+          { id: 'u3_q10', num: 'Câu 10', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'In this recording, the warning signal ________________ (sound) unusually loud.',
+            answers: ['sounds'],
+            displayAnswer: 'sounds'
+          },
+          { id: 'u3_q11', num: 'Câu 11', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'Right now we ________________ (think) about how to improve the station.',
+            answers: ['are thinking', "'re thinking"],
+            displayAnswer: 'are thinking'
+          },
+          { id: 'u3_q12', num: 'Câu 12', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'The new park feels ________________ (peaceful / peacefully) at dusk.',
+            answers: ['peaceful'],
+            displayAnswer: 'peaceful'
+          },
+          { id: 'u3_q13', num: 'Câu 13', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'Most residents ________________ how to use the ticket machines.',
+            options: [{k:'A', t:'is knowing'}, {k:'B', t:'know'}, {k:'C', t:'are know'}],
+            answer: 'B'
+          },
+          { id: 'u3_q14', num: 'Câu 14', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'The buildings near the lake look ________________.',
+            options: [{k:'A', t:'attractive'}, {k:'B', t:'attractively'}, {k:'C', t:'attraction'}],
+            answer: 'A'
+          },
+          { id: 'u3_q15', num: 'Câu 15', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'We ________________ the design options right now.',
+            options: [{k:'A', t:'considered last week'}, {k:'B', t:'are consider'}, {k:'C', t:'are considering'}],
+            answer: 'C'
+          },
+          { id: 'u3_q16', num: 'Câu 16', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"An: Then let's check once they publish the map."},
+              {k:'B', t:"Binh: I'm not sure. The final route hasn't been announced."},
+              {k:'C', t:'An: Will the new bus route reach our school?'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u3_q17', num: 'Câu 17', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Mai: Do you think the traffic lights will adapt to demand?'},
+              {k:'B', t:'Mai: That could make our journey quicker.'},
+              {k:'C', t:"Nam: Yes, I'm sure. They respond to data from sensors."}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u3_q18', num: 'Câu 18', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Son: Yes. The app shows three bikes available right now.'},
+              {k:'B', t:'Linh: Are you certain the bike station is open?'},
+              {k:'C', t:"Linh: Great. Let's pick up two bikes there."}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u3_q19', num: 'Câu 19', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'The neighbourhood became more <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">liveable</u> after the park opened.',
+            options: [{k:'A', t:'expensive to build'}, {k:'B', t:'pleasant to live in'}, {k:'C', t:'hard to reach'}, {k:'D', t:'densely populated'}],
+            answer: 'B'
+          },
+          { id: 'u3_q20', num: 'Câu 20', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'New metro lines may ease traffic <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">congestion</u>.',
+            options: [{k:'A', t:'crowding'}, {k:'B', t:'construction'}, {k:'C', t:'direction'}, {k:'D', t:'inspection'}],
+            answer: 'A'
+          },
+          { id: 'u3_q21', num: 'Câu 21', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'After the work, more passengers walked from the station to nearby shops.'},
+              {k:'B', t:'It first repaired pavements around the station.'},
+              {k:'C', t:'The council wanted to make the town easier to explore on foot.'}
+            ],
+            answer: ['C', 'B', 'A']
+          },
+          { id: 'u3_q22', num: 'Câu 22', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Smart sensors collect information about traffic.'},
+              {k:'B', t:'However, the city should explain what data it keeps and why.'},
+              {k:'C', t:'Traffic lights can use this information to adjust waiting times.'}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u3_q23', num: 'Câu 23', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Residents proposed turning an empty lot into a garden.'},
+              {k:'B', t:'Our neighbourhood lacked an outdoor meeting place.'},
+              {k:'C', t:'The council adopted the proposal and volunteers planted the first trees.'}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u3_q24', num: 'Câu 24', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'The town has replaced petrol buses with electric ones. With less engine noise, the main street now sounds ________________.',
+            options: [{k:'A', t:'quieter'}, {k:'B', t:'quietly'}, {k:'C', t:'quietness'}, {k:'D', t:'quieten'}],
+            answer: 'A'
+          },
+          { id: 'u3_q25', num: 'Câu 25', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: "The planners haven't chosen a design. In today's meeting they ________________ about how to make the plaza accessible to everyone.",
+            options: [{k:'A', t:'think every year'}, {k:'B', t:'had thought yesterday'}, {k:'C', t:'are think'}, {k:'D', t:'are thinking'}],
+            answer: 'D'
+          },
+          { id: 'u3_s1', num: 'Tổng hợp 3 · Câu 1', level: 'Tổng hợp', tag: 'Unit 1 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Huy has kept a sleep diary ________________ three months.',
+            answers: ['for'],
+            displayAnswer: 'for'
+          },
+          { id: 'u3_s2', num: 'Tổng hợp 3 · Câu 2', level: 'Tổng hợp', tag: 'Unit 2 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Use HAVE TO: The club requires a signed form. Everyone ________________ bring one.',
+            answers: ['has to'],
+            displayAnswer: 'has to'
+          },
+          { id: 'u3_s3', num: 'Tổng hợp 3 · Câu 3', level: 'Tổng hợp', tag: 'Unit 3 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Right now the planners ________________ (think) about adding a footbridge.',
+            answers: ['are thinking'],
+            displayAnswer: 'are thinking'
+          },
+          { id: 'u3_s4', num: 'Tổng hợp 3 · Câu 4', level: 'Tổng hợp', tag: 'Unit 4 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'The committee suggested ________________ (invite) two speakers.',
+            answers: ['inviting'],
+            displayAnswer: 'inviting'
+          },
+          { id: 'u3_s5', num: 'Tổng hợp 3 · Câu 5', level: 'Tổng hợp', tag: 'Unit 5 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: '________________ (leave) running overnight, the machine wasted electricity.',
+            answers: ['Left'],
+            displayAnswer: 'Left'
+          }
+        ]
+      },
+
+      // ===================== UNIT 4 =====================
+      {
+        id: 4,
+        code: 'UNIT 4',
+        titleEn: 'ASEAN AND VIET NAM',
+        titleVi: 'ASEAN và Việt Nam',
+        emoji: '🌏',
+        theme: {
+          badge: 'bg-violet-100 text-violet-800 border-violet-200',
+          gradient: 'from-violet-500 to-purple-600',
+          softBg: 'bg-violet-50',
+          border: 'border-violet-200',
+          text: 'text-violet-700',
+          ring: 'focus:ring-violet-400',
+          btn: 'bg-violet-600 hover:bg-violet-700 text-white',
+          bar: 'bg-violet-500'
+        },
+        summary: {
+          grammar: 'V-ing làm chủ ngữ; dùng sau enjoy, suggest, avoid, finish và sau giới từ. Với look forward to, to là giới từ.',
+          everyday: "Your presentation was excellent! — Thank you. That's very kind of you.",
+          writing: 'Đề xuất 120–150 từ: Title, To, Date, Prepared by → Introduction → Event details → Goals and benefits → Conclusion. Luyện đề xuất sự kiện chào đón học sinh ASEAN.'
+        },
+        questions: [
+          { id: 'u4_q1', num: 'Câu 1', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Students enjoy ________________ traditional games during the exchange.',
+            options: [{k:'A', t:'played'}, {k:'B', t:'playing'}, {k:'C', t:'to play'}, {k:'D', t:'play'}],
+            answer: 'B'
+          },
+          { id: 'u4_q2', num: 'Câu 2', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: '________________ a poster together helps students develop teamwork.',
+            options: [{k:'A', t:'Making'}, {k:'B', t:'Make'}, {k:'C', t:'Made'}, {k:'D', t:'Makes'}],
+            answer: 'A'
+          },
+          { id: 'u4_q3', num: 'Câu 3', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'The team suggested ________________ a short welcome video.',
+            options: [{k:'A', t:'to recording'}, {k:'B', t:'record'}, {k:'C', t:'recorded'}, {k:'D', t:'recording'}],
+            answer: 'D'
+          },
+          { id: 'u4_q4', num: 'Câu 4', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'We look forward to ________________ the visiting students.',
+            options: [{k:'A', t:'met'}, {k:'B', t:'be meet'}, {k:'C', t:'meeting'}, {k:'D', t:'meet'}],
+            answer: 'C'
+          },
+          { id: 'u4_q5', num: 'Câu 5', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'She thanked her guests for ________________ their traditions.',
+            options: [{k:'A', t:'shared'}, {k:'B', t:'sharing'}, {k:'C', t:'share'}, {k:'D', t:'to share'}],
+            answer: 'B'
+          },
+          { id: 'u4_q6', num: 'Câu 6', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'You did a great job on the poster.',
+            options: [{k:'A', t:'khen ngợi'}, {k:'B', t:'cảnh báo'}, {k:'C', t:'đề nghị giúp đỡ'}],
+            answer: 'A'
+          },
+          { id: 'u4_q7', num: 'Câu 7', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: "That's very kind of you to say.",
+            options: [{k:'A', t:'xin phép'}, {k:'B', t:'từ chối giúp đỡ'}, {k:'C', t:'đáp lại lời khen'}],
+            answer: 'C'
+          },
+          { id: 'u4_q8', num: 'Câu 8', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'Learning new traditions takes time.',
+            options: [{k:'A', t:'V-ing sau enjoy'}, {k:'B', t:'V-ing làm chủ ngữ'}, {k:'C', t:'V-ing sau giới từ'}],
+            answer: 'B'
+          },
+          { id: 'u4_q9', num: 'Câu 9', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'The delegates finished ________________ (decorate) the hall before lunch.',
+            answers: ['decorating'],
+            displayAnswer: 'decorating'
+          },
+          { id: 'u4_q10', num: 'Câu 10', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'We are interested in ________________ (learn) about regional festivals.',
+            answers: ['learning'],
+            displayAnswer: 'learning'
+          },
+          { id: 'u4_q11', num: 'Câu 11', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (organise) this fair requires good teamwork.',
+            answers: ['Organising', 'Organizing'],
+            displayAnswer: 'Organising / Organizing'
+          },
+          { id: 'u4_q12', num: 'Câu 12', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: 'The organisers avoided ________________ (schedule) two workshops at the same time.',
+            answers: ['scheduling'],
+            displayAnswer: 'scheduling'
+          },
+          { id: 'u4_q13', num: 'Câu 13', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'They discussed ________________ a cultural quiz at the welcome event.',
+            options: [{k:'A', t:'hold'}, {k:'B', t:'to hold'}, {k:'C', t:'holding'}],
+            answer: 'C'
+          },
+          { id: 'u4_q14', num: 'Câu 14', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'We thanked the participants for ________________ the exhibits.',
+            options: [{k:'A', t:'to prepare'}, {k:'B', t:'preparing'}, {k:'C', t:'prepare'}],
+            answer: 'B'
+          },
+          { id: 'u4_q15', num: 'Câu 15', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: 'The guests look forward to ________________ the dance performance.',
+            options: [{k:'A', t:'seeing'}, {k:'B', t:'see'}, {k:'C', t:'saw'}],
+            answer: 'A'
+          },
+          { id: 'u4_q16', num: 'Câu 16', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"Mai: Your poster explains ASEAN's goals really clearly."},
+              {k:'B', t:'Mai: The examples made the ideas easy to understand.'},
+              {k:'C', t:'Lan: Thank you. I spent a lot of time choosing those examples.'}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u4_q17', num: 'Câu 17', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Hoa: Thanks! The other group members helped me prepare.'},
+              {k:'B', t:'Ben: You did a great job leading the discussion.'},
+              {k:'C', t:'Ben: It was clear you had worked well together.'}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u4_q18', num: 'Câu 18', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Nam: Yes, they looked comfortable from the start.'},
+              {k:'B', t:'Nam: I loved the way your group welcomed the visitors.'},
+              {k:'C', t:"Linh: That's kind of you. The visitors joined in straight away."}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u4_q19', num: 'Câu 19', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'The club aims to <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">promote</u> cultural exchange.',
+            options: [{k:'A', t:'prevent'}, {k:'B', t:'delay'}, {k:'C', t:'hide'}, {k:'D', t:'encourage'}],
+            answer: 'D'
+          },
+          { id: 'u4_q20', num: 'Câu 20', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'Each <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">participant</u> received a programme for the workshop.',
+            options: [
+              {k:'A', t:'person selling tickets'},
+              {k:'B', t:'person fixing equipment'},
+              {k:'C', t:'person taking part'},
+              {k:'D', t:'person watching online'}
+            ],
+            answer: 'C'
+          },
+          { id: 'u4_q21', num: 'Câu 21', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Our class wanted visiting students to feel welcome.'},
+              {k:'B', t:'After the game, students felt more comfortable talking to one another.'},
+              {k:'C', t:'We therefore planned a game that everyone could join.'}
+            ],
+            answer: ['A', 'C', 'B']
+          },
+          { id: 'u4_q22', num: 'Câu 22', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Mai signed up to show delegates where to register.'},
+              {k:'B', t:'The youth conference needed volunteers at the entrance.'},
+              {k:'C', t:'Thanks to her directions, the opening session started on time.'}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u4_q23', num: 'Câu 23', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Those captions helped visitors understand unfamiliar traditions.'},
+              {k:'B', t:'We decided to display posters about our countries.'},
+              {k:'C', t:'Before the exhibition opened, each group added captions in English.'}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u4_q24', num: 'Câu 24', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'The students wanted visitors to hear stories from several countries. They suggested ________________ a storytelling session after lunch.',
+            options: [{k:'A', t:'to organise'}, {k:'B', t:'organised'}, {k:'C', t:'organising'}, {k:'D', t:'organise'}],
+            answer: 'C'
+          },
+          { id: 'u4_q25', num: 'Câu 25', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: "Our planned welcome event includes games and a photo exhibition. By ________________ these activities, guests can learn about one another's cultures.",
+            options: [{k:'A', t:'to join'}, {k:'B', t:'joining'}, {k:'C', t:'join'}, {k:'D', t:'joined'}],
+            answer: 'B'
+          },
+          { id: 'u4_s1', num: 'Tổng hợp 4 · Câu 1', level: 'Tổng hợp', tag: 'Unit 1 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'We ________________ (visit) the sports centre yesterday.',
+            answers: ['visited'],
+            displayAnswer: 'visited'
+          },
+          { id: 'u4_s2', num: 'Tổng hợp 4 · Câu 2', level: 'Tổng hợp', tag: 'Unit 2 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'It was compulsory last year. We ________________ (have to / attend) the meeting.',
+            answers: ['had to attend'],
+            displayAnswer: 'had to attend'
+          },
+          { id: 'u4_s3', num: 'Tổng hợp 4 · Câu 3', level: 'Tổng hợp', tag: 'Unit 3 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'The new electric bus sounds ________________ (quiet / quietly).',
+            answers: ['quiet'],
+            displayAnswer: 'quiet'
+          },
+          { id: 'u4_s4', num: 'Tổng hợp 4 · Câu 4', level: 'Tổng hợp', tag: 'Unit 4 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'We look forward to ________________ (see) the cultural performances.',
+            answers: ['seeing'],
+            displayAnswer: 'seeing'
+          },
+          { id: 'u4_s5', num: 'Tổng hợp 4 · Câu 5', level: 'Tổng hợp', tag: 'Unit 5 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: '________________ (see) dark smoke, we moved away from the roadside.',
+            answers: ['Seeing'],
+            displayAnswer: 'Seeing'
+          }
+        ]
+      },
+
+      // ===================== UNIT 5 =====================
+      {
+        id: 5,
+        code: 'UNIT 5',
+        titleEn: 'GLOBAL WARMING',
+        titleVi: 'Sự nóng lên toàn cầu',
+        emoji: '🌍',
+        theme: {
+          badge: 'bg-rose-100 text-rose-800 border-rose-200',
+          gradient: 'from-rose-500 to-pink-600',
+          softBg: 'bg-rose-50',
+          border: 'border-rose-200',
+          text: 'text-rose-700',
+          ring: 'focus:ring-rose-400',
+          btn: 'bg-rose-600 hover:bg-rose-700 text-white',
+          bar: 'bg-rose-500'
+        },
+        summary: {
+          grammar: 'V-ing mở mệnh đề phân từ chủ động. V3/V-ed mở mệnh đề phân từ bị động. Chủ thể ngầm của cụm phân từ phải trùng với chủ ngữ mệnh đề chính.',
+          everyday: 'Watch out! That pavement is slippery. — Thanks for warning me.',
+          writing: 'Tờ rơi 120–150 từ: tiêu đề → nêu vấn đề → từng giải pháp kèm lí do → lời kêu gọi. Luyện cách giảm phát thải carbon đen từ đốt rác, bếp nhiên liệu rắn và động cơ diesel.'
+        },
+        questions: [
+          { id: 'u5_q1', num: 'Câu 1', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: '________________ to cut emissions, the city introduced electric buses.',
+            options: [{k:'A', t:'Wanted'}, {k:'B', t:'Wants'}, {k:'C', t:'Was wanting'}, {k:'D', t:'Wanting'}],
+            answer: 'D'
+          },
+          { id: 'u5_q2', num: 'Câu 2', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: '________________ by solar panels, the lights use less electricity from the grid.',
+            options: [{k:'A', t:'Power'}, {k:'B', t:'Powers'}, {k:'C', t:'Powered'}, {k:'D', t:'Powering'}],
+            answer: 'C'
+          },
+          { id: 'u5_q3', num: 'Câu 3', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: '________________ in the open, rubbish can release harmful smoke.',
+            options: [{k:'A', t:'To burn workers'}, {k:'B', t:'Burned'}, {k:'C', t:'Burning the workers'}, {k:'D', t:'Burns'}],
+            answer: 'B'
+          },
+          { id: 'u5_q4', num: 'Câu 4', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: 'Which sentence has a clear shared subject?',
+            options: [
+              {k:'A', t:'Walking to school, Mai noticed smoke.'},
+              {k:'B', t:'Walking to school, the smoke surprised Mai.'},
+              {k:'C', t:'Walking to school, the buildings looked tall.'},
+              {k:'D', t:'Walking to school, it began to rain.'}
+            ],
+            answer: 'A'
+          },
+          { id: 'u5_q5', num: 'Câu 5', level: 'Nhận biết', tag: 'Trắc nghiệm', type: 'mcq',
+            prompt: '________________ the graph, the students noticed a sharp rise in emissions.',
+            options: [{k:'A', t:'Studied'}, {k:'B', t:'Studies'}, {k:'C', t:'Were study'}, {k:'D', t:'Studying'}],
+            answer: 'D'
+          },
+          { id: 'u5_q6', num: 'Câu 6', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'Look out! The path is slippery.',
+            options: [{k:'A', t:'khen ngợi'}, {k:'B', t:'đưa ra cảnh báo'}, {k:'C', t:'xin phép'}],
+            answer: 'B'
+          },
+          { id: 'u5_q7', num: 'Câu 7', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: "Thanks for warning me. I'll take care.",
+            options: [{k:'A', t:'đáp lại cảnh báo'}, {k:'B', t:'đưa ra lời khen'}, {k:'C', t:'đề nghị giúp'}],
+            answer: 'A'
+          },
+          { id: 'u5_q8', num: 'Câu 8', level: 'Nhận biết', tag: 'Ghép nối', type: 'match',
+            instruction: 'Chọn vế phù hợp.',
+            left: 'Affected by flooding, many homes needed repairs.',
+            options: [{k:'A', t:'phân từ mang nghĩa chủ động'}, {k:'B', t:'danh động từ làm chủ ngữ'}, {k:'C', t:'phân từ mang nghĩa bị động'}],
+            answer: 'C'
+          },
+          { id: 'u5_q9', num: 'Câu 9', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (warn) about rising floodwater, the residents moved to higher ground.',
+            answers: ['Warned'],
+            displayAnswer: 'Warned'
+          },
+          { id: 'u5_q10', num: 'Câu 10', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (want) to avoid waste, the students brought reusable bottles.',
+            answers: ['Wanting'],
+            displayAnswer: 'Wanting'
+          },
+          { id: 'u5_q11', num: 'Câu 11', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (make) from recycled paper, these notebooks use fewer new resources.',
+            answers: ['Made'],
+            displayAnswer: 'Made'
+          },
+          { id: 'u5_q12', num: 'Câu 12', level: 'Thông hiểu', tag: 'Chia động từ / Điền khuyết', type: 'fill',
+            prompt: '________________ (walk) past the recycling centre, I noticed a new sign.',
+            answers: ['Walking'],
+            displayAnswer: 'Walking'
+          },
+          { id: 'u5_q13', num: 'Câu 13', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: '________________ near the coast, the village is exposed to strong winds.',
+            options: [{k:'A', t:'Located'}, {k:'B', t:'Locating'}, {k:'C', t:'Locates'}],
+            answer: 'A'
+          },
+          { id: 'u5_q14', num: 'Câu 14', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: '________________ that open burning produces smoke, the residents stopped the practice.',
+            options: [{k:'A', t:'Known'}, {k:'B', t:'Knows'}, {k:'C', t:'Knowing'}],
+            answer: 'C'
+          },
+          { id: 'u5_q15', num: 'Câu 15', level: 'Thông hiểu', tag: 'Chọn thẻ điền vào chỗ trống', type: 'card',
+            prompt: '________________ by the storm, the bridge was closed for repairs.',
+            options: [{k:'A', t:'Damages'}, {k:'B', t:'Damaged'}, {k:'C', t:'Damaging'}],
+            answer: 'B'
+          },
+          { id: 'u5_q16', num: 'Câu 16', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:'Mai: Thanks for warning me. Is there another way?'},
+              {k:'B', t:'An: Watch out! The path near the river is flooded.'},
+              {k:'C', t:'An: Yes. Follow the marked path up the hill.'}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u5_q17', num: 'Câu 17', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"Linh: Let's report it to the caretaker."},
+              {k:'B', t:"Linh: Be careful! There's broken glass next to the bin."},
+              {k:'C', t:"Nam: I'll keep away from it. Who should we tell?"}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u5_q18', num: 'Câu 18', level: 'Thông hiểu', tag: 'Sắp xếp hội thoại', type: 'order',
+            instruction: 'Sắp xếp lời thoại thành hội thoại hoàn chỉnh.',
+            items: [
+              {k:'A', t:"Hoa: Thanks. I'll move to the other side of the street."},
+              {k:'B', t:'Son: Good. The air is clearer over there.'},
+              {k:'C', t:"Son: Don't go near that fire. The smoke is blowing this way."}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u5_q19', num: 'Câu 19', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'Wetlands can help <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">absorb</u> carbon dioxide.',
+            options: [{k:'A', t:'throw away'}, {k:'B', t:'take in'}, {k:'C', t:'give off'}, {k:'D', t:'leave out'}],
+            answer: 'B'
+          },
+          { id: 'u5_q20', num: 'Câu 20', level: 'Thông hiểu', tag: 'Từ đồng nghĩa', type: 'synonym',
+            instruction: 'Choose the closest meaning of the underlined word or phrase.',
+            promptHtml: 'This campaign aims to <u class="decoration-2 decoration-indigo-500 underline-offset-4 font-extrabold text-indigo-700">reduce</u> emissions.',
+            options: [{k:'A', t:'cut'}, {k:'B', t:'increase'}, {k:'C', t:'count'}, {k:'D', t:'record'}],
+            answer: 'A'
+          },
+          { id: 'u5_q21', num: 'Câu 21', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'To reduce this pollution, our school now separates waste for collection.'},
+              {k:'B', t:'Open burning can release black carbon particles and other pollutants.'},
+              {k:'C', t:"As a result, there is no need to burn the school's rubbish."}
+            ],
+            answer: ['B', 'A', 'C']
+          },
+          { id: 'u5_q22', num: 'Câu 22', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'The club then assigned a volunteer to switch them off.'},
+              {k:'B', t:'The science club measured the electricity used in its classroom.'},
+              {k:'C', t:'The results showed that lights were often left on during breaks.'}
+            ],
+            answer: ['B', 'C', 'A']
+          },
+          { id: 'u5_q23', num: 'Câu 23', level: 'Vận dụng', tag: 'Sắp xếp đoạn văn', type: 'order',
+            instruction: 'Sắp xếp các câu thành đoạn văn hoàn chỉnh.',
+            items: [
+              {k:'A', t:'The city replaced the oldest vehicles with electric buses.'},
+              {k:'B', t:'This change reduced exhaust emissions along the busiest routes.'},
+              {k:'C', t:'The local buses used to run on diesel.'}
+            ],
+            answer: ['C', 'A', 'B']
+          },
+          { id: 'u5_q24', num: 'Câu 24', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: 'Some families used to burn garden waste. ________________ about the harm caused by smoke, they now compost leaves and small branches.',
+            options: [{k:'A', t:'Informed'}, {k:'B', t:'Informing the leaves'}, {k:'C', t:'Informs'}, {k:'D', t:'To informed'}],
+            answer: 'A'
+          },
+          { id: 'u5_q25', num: 'Câu 25', level: 'Vận dụng', tag: 'Đọc điền từ', type: 'cloze',
+            prompt: "The students wanted to show how everyday choices affect emissions. ________________ a simple calculator, they estimated their class's carbon footprint.",
+            options: [{k:'A', t:'Used'}, {k:'B', t:'Uses'}, {k:'C', t:'To using'}, {k:'D', t:'Using'}],
+            answer: 'D'
+          },
+          { id: 'u5_s1', num: 'Tổng hợp 5 · Câu 1', level: 'Tổng hợp', tag: 'Unit 1 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'The health club ________________ (run) four campaigns so far this term.',
+            answers: ['has run'],
+            displayAnswer: 'has run'
+          },
+          { id: 'u5_s2', num: 'Tổng hợp 5 · Câu 2', level: 'Tổng hợp', tag: 'Unit 2 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'Use HAVE TO in the negative: Calling ahead is optional. You ________________ call ahead.',
+            answers: ['do not have to', "don't have to"],
+            displayAnswer: "do not have to / don't have to"
+          },
+          { id: 'u5_s3', num: 'Tổng hợp 5 · Câu 3', level: 'Tổng hợp', tag: 'Unit 3 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'My family ________________ (own) a flat near the station.',
+            answers: ['owns'],
+            displayAnswer: 'owns'
+          },
+          { id: 'u5_s4', num: 'Tổng hợp 5 · Câu 4', level: 'Tổng hợp', tag: 'Unit 4 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: 'The youth leaders avoided ________________ (repeat) the same activity.',
+            answers: ['repeating'],
+            displayAnswer: 'repeating'
+          },
+          { id: 'u5_s5', num: 'Tổng hợp 5 · Câu 5', level: 'Tổng hợp', tag: 'Unit 5 · Điền khuyết', type: 'fill',
+            instruction: 'Complete each sentence with the correct word or verb form.',
+            prompt: '________________ (build) from reused wood, the bins cost very little.',
+            answers: ['Built'],
+            displayAnswer: 'Built'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & PERSISTENCE (localStorage with try/catch)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'eng11_hk1_global_success_v2';
+
+    let state = {
+      isLoggedIn: false,
+      studentName: '',
+      studentClass: '',
+      studentSchool: '',
+      loginError: '',
+      view: 'home',           // 'home' | 'unit' | 'mistakes'
+      activeUnitId: 1,
+      levelFilter: 'ALL',     // 'ALL' | 'Nhận biết' | 'Thông hiểu' | 'Vận dụng' | 'Tổng hợp'
+      displayMode: 'focus',   // 'focus' (từng câu) | 'list' (danh sách)
+      currentIndex: 0,
+      showSummary: false,
+      largeFont: false,
+      soundEnabled: true,
+      // Time tracking
+      sessionStartedAt: null, // ms timestamp when student first logged in
+      totalActiveSeconds: 0,  // real active study time across the whole app (pauses when tab hidden)
+      // unitTimers[unitId] = { startedAt, submittedAt, activeSeconds, elapsedSeconds }
+      unitTimers: {},
+      // sheetSync[unitId] = { status: 'idle'|'sending'|'sent'|'error'|'unconfigured', syncedAt, submissionId, payload }
+      sheetSync: {},
+      // mistakeRetry tracking
+      mistakeRetryIds: [],
+      mistakeRetryTimer: { startedAt: null, activeSeconds: 0 },
+      mistakeSync: null,
+      // submittedUnits[unitId] = true if student has submitted that Unit
+      submittedUnits: {},
+      // responses[qId] = { value: string | array, checked: boolean, isCorrect: boolean }
+      responses: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.isLoggedIn = Boolean(parsed.isLoggedIn && parsed.studentName && parsed.studentClass && parsed.studentSchool);
+            state.studentName = parsed.studentName || '';
+            state.studentClass = parsed.studentClass || '';
+            state.studentSchool = parsed.studentSchool || '';
+            state.responses = parsed.responses || {};
+            state.submittedUnits = parsed.submittedUnits || {};
+            state.unitTimers = parsed.unitTimers || {};
+            state.sheetSync = parsed.sheetSync || {};
+            state.sessionStartedAt = parsed.sessionStartedAt || null;
+            state.totalActiveSeconds = Number(parsed.totalActiveSeconds) || 0;
+            state.largeFont = Boolean(parsed.largeFont);
+            state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
+
+            UNITS_DATA.forEach(u => {
+              if (!state.submittedUnits[u.id]) {
+                u.questions.forEach(q => {
+                  if (state.responses[q.id]) {
+                    state.responses[q.id].checked = false;
+                    state.responses[q.id].isCorrect = false;
+                  }
+                });
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load saved state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          isLoggedIn: state.isLoggedIn,
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          studentSchool: state.studentSchool,
+          responses: state.responses,
+          submittedUnits: state.submittedUnits,
+          unitTimers: state.unitTimers,
+          sheetSync: state.sheetSync,
+          sessionStartedAt: state.sessionStartedAt,
+          totalActiveSeconds: state.totalActiveSeconds,
+          largeFont: state.largeFont,
+          soundEnabled: state.soundEnabled
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        console.warn('Could not save state:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. REAL-TIME STUDY TIMER (ACTIVE TIME + TOTAL ELAPSED TIME)
+     * =========================================================================
+     */
+    let timerIntervalId = null;
+    let tickSaveCounter = 0;
+
+    function formatClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds || 0));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function formatDurationVi(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds || 0));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      if (hrs > 0) return `${hrs} giờ ${mins} phút ${secs} giây`;
+      if (mins > 0) return `${mins} phút ${secs} giây`;
+      return `${secs} giây`;
+    }
+
+    function formatDateTimeVi(tsMs) {
+      if (!tsMs) return '';
+      const d = new Date(tsMs);
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function ensureUnitTimerStarted(unitId) {
+      if (!state.unitTimers[unitId]) {
+        state.unitTimers[unitId] = {
+          startedAt: Date.now(),
+          submittedAt: null,
+          activeSeconds: 0,
+          elapsedSeconds: 0
+        };
+        saveState();
+      }
+    }
+
+    function getUnitElapsedSeconds(unitId) {
+      const t = state.unitTimers[unitId];
+      if (!t || !t.startedAt) return 0;
+      if (t.submittedAt) return t.elapsedSeconds || Math.max(0, Math.round((t.submittedAt - t.startedAt) / 1000));
+      return Math.max(0, Math.round((Date.now() - t.startedAt) / 1000));
+    }
+
+    function startStudyTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (!state.isLoggedIn) return;
+        // Count active study time ONLY while the browser tab is visible (real study time)
+        if (document.visibilityState === 'visible') {
+          state.totalActiveSeconds += 1;
+
+          if (state.view === 'unit' && !isUnitSubmitted(state.activeUnitId)) {
+            ensureUnitTimerStarted(state.activeUnitId);
+            state.unitTimers[state.activeUnitId].activeSeconds += 1;
+          } else if (state.view === 'mistakes' && state.mistakeRetryIds.length > 0) {
+            state.mistakeRetryTimer.activeSeconds += 1;
+          }
+        }
+
+        // Update live DOM clock labels without triggering full re-render
+        const totalEl = document.getElementById('live-total-timer');
+        if (totalEl) totalEl.textContent = formatClock(state.totalActiveSeconds);
+
+        const homeTimeEl = document.getElementById('home-active-time');
+        if (homeTimeEl) homeTimeEl.textContent = formatDurationVi(state.totalActiveSeconds);
+
+        if (state.view === 'unit') {
+          const t = state.unitTimers[state.activeUnitId];
+          const unitActiveEl = document.getElementById('live-unit-active');
+          const unitElapsedEl = document.getElementById('live-unit-elapsed');
+          if (unitActiveEl && t) unitActiveEl.textContent = formatClock(t.activeSeconds);
+          if (unitElapsedEl && t) unitElapsedEl.textContent = formatClock(getUnitElapsedSeconds(state.activeUnitId));
+        } else if (state.view === 'mistakes' && state.mistakeRetryIds.length > 0) {
+          const retryEl = document.getElementById('live-retry-timer');
+          if (retryEl) retryEl.textContent = formatClock(state.mistakeRetryTimer.activeSeconds);
+        }
+
+        tickSaveCounter++;
+        if (tickSaveCounter >= 10) {
+          tickSaveCounter = 0;
+          saveState();
+        }
+      }, 1000);
+
+      // Save immediately when student switches tab or closes window
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveState();
+      });
+      window.addEventListener('beforeunload', () => saveState());
+    }
+
+    /**
+     * =========================================================================
+     * 4. GOOGLE SHEETS SYNC (APPS SCRIPT WEB APP)
+     * =========================================================================
+     */
+    function generateSubmissionId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    }
+
+    function buildLevelBreakdown(questions) {
+      const orderLevels = ['Nhận biết', 'Thông hiểu', 'Vận dụng', 'Tổng hợp'];
+      const parts = [];
+      orderLevels.forEach(lv => {
+        const subset = questions.filter(q => q.level === lv);
+        if (subset.length > 0) {
+          const st = getStats(subset);
+          parts.push(`${lv}: ${st.correct}/${st.total}`);
+        }
+      });
+      return parts.join(' | ');
+    }
+
+    async function postToGoogleSheet(payload) {
+      const url = (GOOGLE_SHEET_WEBAPP_URL || '').trim();
+      if (!url) {
+        return { ok: false, unconfigured: true };
+      }
+
+      // Use text/plain;charset=utf-8 (simple CORS request, avoids OPTIONS preflight)
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        // If CORS allowed reading JSON response
+        if (res.ok) {
+          return { ok: true };
+        }
+        return { ok: false, error: `HTTP ${res.status}` };
+      } catch (err) {
+        // Fallback for local file:// origin where CORS response reading may be blocked
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return { ok: true, opaque: true };
+        } catch (err2) {
+          return { ok: false, error: err2.message || 'Lỗi kết nối mạng' };
+        }
+      }
+    }
+
+    async function syncUnitResultToSheet(unitId, isManualRetry = false) {
+      const unit = UNITS_DATA.find(u => u.id === unitId);
+      if (!unit) return;
+
+      const stats = getStats(unit.questions);
+      const timer = state.unitTimers[unitId] || { startedAt: Date.now(), submittedAt: Date.now(), activeSeconds: 0, elapsedSeconds: 0 };
+      const existingSync = state.sheetSync[unitId];
+      const submissionId = (existingSync && existingSync.submissionId) || generateSubmissionId(`U${unitId}`);
+
+      const payload = {
+        submissionId: submissionId,
+        startedAt: formatDateTimeVi(timer.startedAt),
+        submittedAt: formatDateTimeVi(timer.submittedAt || Date.now()),
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        studentSchool: state.studentSchool,
+        contentName: `${unit.code} – ${unit.titleEn} (${unit.titleVi})`,
+        correctText: `${stats.correct}/${stats.total} câu`,
+        score10: Number(stats.score10),
+        activeDurationText: formatDurationVi(timer.activeSeconds),
+        totalElapsedText: formatDurationVi(timer.elapsedSeconds),
+        sessionActiveText: formatDurationVi(state.totalActiveSeconds),
+        detailBreakdown: buildLevelBreakdown(unit.questions)
+      };
+
+      state.sheetSync[unitId] = {
+        status: 'sending',
+        submissionId,
+        syncedAt: null,
+        payload
+      };
+      saveState();
+      render();
+
+      const result = await postToGoogleSheet(payload);
+      if (result.unconfigured) {
+        state.sheetSync[unitId].status = 'unconfigured';
+      } else if (result.ok) {
+        state.sheetSync[unitId].status = 'sent';
+        state.sheetSync[unitId].syncedAt = formatDateTimeVi(Date.now());
+        if (isManualRetry) showToast('Đã gửi kết quả lên Google Sheet thành công!', 'success');
+      } else {
+        state.sheetSync[unitId].status = 'error';
+        if (isManualRetry) showToast('Chưa gửi được lên Google Sheet. Hãy kiểm tra mạng và thử lại!', 'error');
+      }
+      saveState();
+      render();
+    }
+
+    async function syncMistakeRetryToSheet(retryQs, correctCount) {
+      const nowMs = Date.now();
+      const startedAt = state.mistakeRetryTimer.startedAt || nowMs;
+      const elapsedSec = Math.max(1, Math.round((nowMs - startedAt) / 1000));
+      const activeSec = Math.max(1, state.mistakeRetryTimer.activeSeconds || 0);
+      const score10 = retryQs.length > 0 ? Number(((correctCount / retryQs.length) * 10).toFixed(1)) : 0;
+
+      const payload = {
+        submissionId: generateSubmissionId('ONTAP'),
+        startedAt: formatDateTimeVi(startedAt),
+        submittedAt: formatDateTimeVi(nowMs),
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        studentSchool: state.studentSchool,
+        contentName: `ÔN TẬP CÂU SAI (${retryQs.length} câu)`,
+        correctText: `${correctCount}/${retryQs.length} câu`,
+        score10: score10,
+        activeDurationText: formatDurationVi(activeSec),
+        totalElapsedText: formatDurationVi(elapsedSec),
+        sessionActiveText: formatDurationVi(state.totalActiveSeconds),
+        detailBreakdown: `Luyện lại các câu đã làm sai`
+      };
+
+      state.mistakeSync = { status: 'sending', syncedAt: null, payload };
+      render();
+
+      const result = await postToGoogleSheet(payload);
+      if (result.unconfigured) {
+        state.mistakeSync.status = 'unconfigured';
+      } else if (result.ok) {
+        state.mistakeSync.status = 'sent';
+        state.mistakeSync.syncedAt = formatDateTimeVi(Date.now());
+      } else {
+        state.mistakeSync.status = 'error';
+      }
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 5. MANDATORY STUDENT LOGIN VALIDATION & HANDLERS
+     * =========================================================================
+     */
+    function cleanSpaces(str) {
+      return String(str || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('login-name');
+      const classInput = document.getElementById('login-class');
+      const schoolInput = document.getElementById('login-school');
+      const confirmCheck = document.getElementById('login-confirm');
+
+      const name = cleanSpaces(nameInput ? nameInput.value : '');
+      const cls = cleanSpaces(classInput ? classInput.value : '');
+      const school = cleanSpaces(schoolInput ? schoolInput.value : '');
+      const confirmed = Boolean(confirmCheck && confirmCheck.checked);
+
+      // Strict validation so students enter accurate full name, class, and school
+      const nameWords = name.split(' ').filter(Boolean);
+      const validNamePattern = /^[\p{L}\s'.-]+$/u;
+
+      if (nameWords.length < 2 || name.length < 4 || !validNamePattern.test(name)) {
+        state.loginError = 'Vui lòng nhập chính xác Họ và tên đầy đủ (ít nhất 2 từ, không chứa chữ số hoặc ký tự đặc biệt).';
+        render();
+        return;
+      }
+      if (cls.length < 2 || cls.length > 20) {
+        state.loginError = 'Vui lòng nhập chính xác Lớp (ví dụ: 11A1, 11B2...).';
+        render();
+        return;
+      }
+      if (school.length < 4) {
+        state.loginError = 'Vui lòng nhập đầy đủ tên Trường (ví dụ: THPT Lạng Giang số 1).';
+        render();
+        return;
+      }
+      if (!confirmed) {
+        state.loginError = 'Vui lòng tích chọn xác nhận thông tin Họ và tên, Lớp, Trường là chính xác.';
+        render();
+        return;
+      }
+
+      playSound('correct');
+      state.studentName = name;
+      state.studentClass = cls.toUpperCase();
+      state.studentSchool = school;
+      state.isLoggedIn = true;
+      state.loginError = '';
+      if (!state.sessionStartedAt) {
+        state.sessionStartedAt = Date.now();
+      }
+      state.view = 'home';
+      saveState();
+      render();
+      showToast(`Chào mừng ${state.studentName} (${state.studentClass})! Bắt đầu ôn tập nhé!`, 'success');
+    }
+
+    function confirmLogout() {
+      playSound('click');
+      openModal(`
+        <div class="text-center py-2">
+          <div class="w-16 h-16 rounded-3xl bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-3xl mb-4">👤</div>
+          <h3 class="text-2xl font-black text-slate-900 mb-2">Đổi tài khoản học sinh?</h3>
+          <p class="text-slate-600 text-base mb-2">
+            Đang đăng nhập: <strong>${escapeHtml(state.studentName)}</strong> · Lớp <strong>${escapeHtml(state.studentClass)}</strong>
+          </p>
+          <p class="text-slate-500 text-sm mb-6">
+            Bạn có thể chỉ sửa thông tin cá nhân, hoặc đăng xuất & xóa toàn bộ bài làm để học sinh khác làm mới từ đầu.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button onclick="closeModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base transition">
+              Hủy bỏ
+            </button>
+            <button onclick="editStudentInfoOnly()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base transition">
+              Sửa thông tin
+            </button>
+            <button onclick="logoutAndClearAll()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm sm:text-base transition">
+              Đăng xuất & Làm mới
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function editStudentInfoOnly() {
+      state.isLoggedIn = false;
+      state.loginError = '';
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function logoutAndClearAll() {
+      state.isLoggedIn = false;
+      state.studentName = '';
+      state.studentClass = '';
+      state.studentSchool = '';
+      state.loginError = '';
+      state.responses = {};
+      state.submittedUnits = {};
+      state.unitTimers = {};
+      state.sheetSync = {};
+      state.mistakeRetryIds = [];
+      state.mistakeSync = null;
+      state.sessionStartedAt = null;
+      state.totalActiveSeconds = 0;
+      state.view = 'home';
+      state.currentIndex = 0;
+      saveState();
+      closeModal();
+      render();
+      showToast('Đã đăng xuất và xóa dữ liệu phiên học cũ.', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 6. CHEERFUL SOUND EFFECTS (Tone.js with safe fallback)
+     * =========================================================================
+     */
+    let synth = null;
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (typeof Tone === 'undefined') return;
+        if (Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.25 }
+          }).toDestination();
+          synth.volume.value = -10;
+        }
+        const now = Tone.now();
+        if (type === 'correct') {
+          synth.triggerAttackRelease(['C5', 'E5'], '16n', now);
+          synth.triggerAttackRelease(['G5'], '8n', now + 0.09);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease(['E4', 'C4'], '16n', now);
+        } else if (type === 'click') {
+          synth.triggerAttackRelease(['A4'], '32n', now);
+        } else if (type === 'celebrate') {
+          synth.triggerAttackRelease(['C5'], '16n', now);
+          synth.triggerAttackRelease(['E5'], '16n', now + 0.1);
+          synth.triggerAttackRelease(['G5'], '16n', now + 0.2);
+          synth.triggerAttackRelease(['C6'], '4n', now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 7. HELPER FUNCTIONS (Normalization, Grading, Stats, Escaping)
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .trim()
+        .replace(/[’‘`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function getAllQuestions() {
+      const list = [];
+      UNITS_DATA.forEach(u => {
+        u.questions.forEach(q => {
+          list.push({ ...q, unitId: u.id, unitCode: u.code, unitTheme: u.theme });
+        });
+      });
+      return list;
+    }
+
+    function evaluateQuestion(q, userVal) {
+      if (userVal === undefined || userVal === null) return false;
+      if (q.type === 'mcq' || q.type === 'match' || q.type === 'card' || q.type === 'synonym' || q.type === 'cloze') {
+        return userVal === q.answer;
+      }
+      if (q.type === 'fill') {
+        const normUser = normalizeText(userVal);
+        if (!normUser) return false;
+        return q.answers.some(ans => normalizeText(ans) === normUser);
+      }
+      if (q.type === 'order') {
+        if (!Array.isArray(userVal) || userVal.length !== q.answer.length) return false;
+        return q.answer.every((letter, idx) => userVal[idx] === letter);
+      }
+      return false;
+    }
+
+    function getCorrectAnswerLabel(q) {
+      if (q.type === 'fill') return q.displayAnswer;
+      if (q.type === 'order') return q.answer.join(' → ');
+      const opt = q.options.find(o => o.k === q.answer);
+      return opt ? `${opt.k}. ${opt.t}` : q.answer;
+    }
+
+    function hasAnswered(q, r) {
+      if (!r || r.value === undefined || r.value === null) return false;
+      if (q.type === 'fill') return typeof r.value === 'string' && r.value.trim().length > 0;
+      if (q.type === 'order') return Array.isArray(r.value) && r.value.length === 3;
+      return Boolean(r.value);
+    }
+
+    function isUnitSubmitted(unitId) {
+      return Boolean(state.submittedUnits[unitId]);
+    }
+
+    function getStats(questions) {
+      let total = questions.length;
+      let answered = 0;
+      let checked = 0;
+      let correct = 0;
+      let wrong = 0;
+      questions.forEach(q => {
+        const r = state.responses[q.id];
+        if (hasAnswered(q, r)) answered++;
+        if (r && r.checked) {
+          checked++;
+          if (r.isCorrect) correct++;
+          else wrong++;
+        }
+      });
+      const answeredPct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+      return { total, answered, checked, correct, wrong, answeredPct, pct, score10 };
+    }
+
+    function updateHeaderUI() {
+      const subEl = document.getElementById('header-student-sub');
+      const timerPill = document.getElementById('header-timer-pill');
+      const scoreBtn = document.getElementById('btn-header-score');
+      const scoreEl = document.getElementById('header-score-text');
+      const totalTimerEl = document.getElementById('live-total-timer');
+
+      if (state.isLoggedIn) {
+        if (subEl) subEl.textContent = `${state.studentName} · Lớp ${state.studentClass} · ${state.studentSchool}`;
+        if (timerPill) {
+          timerPill.classList.remove('hidden');
+          timerPill.classList.add('flex');
+        }
+        if (scoreBtn) {
+          scoreBtn.classList.remove('hidden');
+          scoreBtn.classList.add('flex');
+        }
+        if (totalTimerEl) totalTimerEl.textContent = formatClock(state.totalActiveSeconds);
+        const allStats = getStats(getAllQuestions());
+        if (scoreEl) {
+          scoreEl.textContent = allStats.checked > 0
+            ? `${allStats.correct}/${allStats.total} đúng`
+            : `Đã chọn ${allStats.answered}/${allStats.total}`;
+        }
+      } else {
+        if (subEl) subEl.textContent = 'Ôn tập Học kì I · Units 1–5 · 150 câu';
+        if (timerPill) {
+          timerPill.classList.add('hidden');
+          timerPill.classList.remove('flex');
+        }
+        if (scoreBtn) {
+          scoreBtn.classList.add('hidden');
+          scoreBtn.classList.remove('flex');
+        }
+      }
+
+      const btnFont = document.getElementById('btn-font-toggle');
+      if (btnFont) {
+        btnFont.textContent = state.largeFont ? 'A++' : 'A+';
+        btnFont.className = state.largeFont
+          ? 'p-2.5 sm:px-3.5 sm:py-2 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm sm:text-base transition border border-indigo-700 shadow-sm'
+          : 'p-2.5 sm:px-3.5 sm:py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm sm:text-base transition border border-slate-200';
+      }
+      const iconOn = document.getElementById('icon-sound-on');
+      const iconOff = document.getElementById('icon-sound-off');
+      if (iconOn && iconOff) {
+        iconOn.classList.toggle('hidden', !state.soundEnabled);
+        iconOff.classList.toggle('hidden', state.soundEnabled);
+      }
+    }
+
+    function fs(normalClass, largeClass) {
+      return state.largeFont ? largeClass : normalClass;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, variant = 'dark') {
+      const container = document.getElementById('toast-container');
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      if (!container || !box || !msgEl) return;
+
+      msgEl.textContent = msg;
+      box.className = 'px-5 py-3 rounded-2xl shadow-xl font-bold text-base flex items-center gap-2.5 max-w-[92vw] ' + (
+        variant === 'success' ? 'bg-emerald-600 text-white' :
+        variant === 'error'   ? 'bg-rose-600 text-white' :
+        variant === 'info'    ? 'bg-indigo-600 text-white' :
+                                'bg-slate-900 text-white'
+      );
+
+      container.classList.remove('opacity-0', 'translate-y-4');
+      container.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', 'translate-y-4');
+        container.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 8. NAVIGATION & GLOBAL CONTROLS
+     * =========================================================================
+     */
+    function goHome() {
+      if (!state.isLoggedIn) return;
+      playSound('click');
+      state.view = 'home';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openUnit(unitId, levelFilter = 'ALL') {
+      if (!state.isLoggedIn) return;
+      playSound('click');
+      state.view = 'unit';
+      state.activeUnitId = unitId;
+      state.levelFilter = levelFilter;
+      state.currentIndex = 0;
+      state.showSummary = false;
+      ensureUnitTimerStarted(unitId);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMistakesView() {
+      if (!state.isLoggedIn) return;
+      const wrongQs = getWrongQuestions();
+      if (wrongQs.length === 0) {
+        const anySubmitted = Object.values(state.submittedUnits).some(Boolean);
+        showToast(
+          anySubmitted
+            ? 'Chưa có câu nào làm sai trong các Unit đã nộp! Bạn làm rất tốt!'
+            : 'Hãy nộp bài ít nhất 1 Unit để xem và ôn lại các câu làm sai nhé!',
+          anySubmitted ? 'success' : 'info'
+        );
+        return;
+      }
+      playSound('click');
+      state.view = 'mistakes';
+      state.mistakeRetryIds = [];
+      state.currentIndex = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getWrongQuestions() {
+      return getAllQuestions().filter(q => {
+        if (!isUnitSubmitted(q.unitId)) return false;
+        const r = state.responses[q.id];
+        return r && r.checked && !r.isCorrect;
+      });
+    }
+
+    function toggleFontSize() {
+      state.largeFont = !state.largeFont;
+      saveState();
+      playSound('click');
+      render();
+      showToast(state.largeFont ? 'Đã bật chế độ CHỮ SIÊU TO' : 'Đã về chế độ chữ chuẩn to rõ', 'info');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateHeaderUI();
+      if (state.soundEnabled) playSound('correct');
+      showToast(state.soundEnabled ? 'Đã bật âm thanh' : 'Đã tắt âm thanh', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 9. QUESTION INTERACTION & SUBMISSION HANDLERS
+     * =========================================================================
+     */
+    function selectOption(qId, optionKey) {
+      const current = state.responses[qId] || {};
+      if (current.checked) return;
+      playSound('click');
+      state.responses[qId] = {
+        value: optionKey,
+        checked: false,
+        isCorrect: false
+      };
+      saveState();
+      render();
+    }
+
+    function updateFillInput(qId, val) {
+      const current = state.responses[qId] || {};
+      if (current.checked) return;
+      state.responses[qId] = {
+        value: val,
+        checked: false,
+        isCorrect: false
+      };
+      saveState();
+    }
+
+    function toggleOrderItem(qId, letter) {
+      const current = state.responses[qId] || {};
+      if (current.checked) return;
+      playSound('click');
+      let arr = Array.isArray(current.value) ? [...current.value] : [];
+      const existingIdx = arr.indexOf(letter);
+      if (existingIdx !== -1) {
+        arr.splice(existingIdx, 1);
+      } else if (arr.length < 3) {
+        arr.push(letter);
+      }
+      state.responses[qId] = {
+        value: arr,
+        checked: false,
+        isCorrect: false
+      };
+      saveState();
+      render();
+    }
+
+    function clearOrder(qId) {
+      const current = state.responses[qId] || {};
+      if (current.checked) return;
+      playSound('click');
+      state.responses[qId] = { value: [], checked: false, isCorrect: false };
+      saveState();
+      render();
+    }
+
+    function syncVisibleFillInputs(questions) {
+      questions.forEach(q => {
+        if (q.type === 'fill') {
+          const inputEl = document.getElementById(`input-${q.id}`);
+          const existing = state.responses[q.id];
+          if (inputEl && !(existing && existing.checked)) {
+            state.responses[q.id] = {
+              value: inputEl.value,
+              checked: false,
+              isCorrect: false
+            };
+          }
+        }
+      });
+    }
+
+    function confirmSubmitUnit(unitId) {
+      const u = UNITS_DATA.find(item => item.id === unitId);
+      if (!u) return;
+      syncVisibleFillInputs(u.questions);
+      saveState();
+
+      const stats = getStats(u.questions);
+      const unanswered = stats.total - stats.answered;
+      const t = state.unitTimers[unitId] || { activeSeconds: 0 };
+      const elapsedSec = getUnitElapsedSeconds(unitId);
+
+      playSound('click');
+      openModal(`
+        <div class="text-center py-2">
+          <div class="w-16 h-16 rounded-3xl bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center text-3xl mb-4">📩</div>
+          <h3 class="text-2xl font-black text-slate-900 mb-2">Nộp bài ${u.code}?</h3>
+          <p class="text-slate-700 text-base sm:text-lg font-semibold mb-2">
+            Học sinh: <strong class="text-slate-900">${escapeHtml(state.studentName)}</strong> (${escapeHtml(state.studentClass)})<br/>
+            Đã trả lời: <strong class="text-indigo-700">${stats.answered}/${stats.total} câu</strong> · Thời gian thực ôn: <strong class="text-indigo-700">${formatDurationVi(t.activeSeconds)}</strong>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mb-4">
+            Tổng thời gian mở bài: ${formatDurationVi(elapsedSec)}
+          </p>
+          ${unanswered > 0 ? `
+            <p class="text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold mb-5">
+              ⚠️ Còn ${unanswered} câu chưa trả lời. Các câu bỏ trống sẽ tính là chưa đúng.
+            </p>
+          ` : `
+            <p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-sm sm:text-base font-bold mb-5">
+              ✨ Bạn đã hoàn thành đầy đủ cả ${stats.total} câu! Sẵn sàng nộp bài để chấm điểm và lưu lên bảng điểm của giáo viên.
+            </p>
+          `}
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="closeModal()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base transition">
+              Kiểm tra lại bài
+            </button>
+            <button onclick="executeSubmitUnit(${unitId})" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-md transition">
+              Xác nhận nộp bài ✓
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeSubmitUnit(unitId) {
+      const u = UNITS_DATA.find(item => item.id === unitId);
+      if (!u) return;
+      syncVisibleFillInputs(u.questions);
+      ensureUnitTimerStarted(unitId);
+
+      // Finalize unit timing
+      const nowMs = Date.now();
+      const timer = state.unitTimers[unitId];
+      timer.submittedAt = nowMs;
+      timer.elapsedSeconds = Math.max(timer.activeSeconds, Math.round((nowMs - timer.startedAt) / 1000));
+
+      u.questions.forEach(q => {
+        const existing = state.responses[q.id] || { value: '' };
+        const ok = evaluateQuestion(q, existing.value);
+        state.responses[q.id] = {
+          value: existing.value !== undefined ? existing.value : '',
+          checked: true,
+          isCorrect: ok
+        };
+      });
+
+      state.submittedUnits[unitId] = true;
+      saveState();
+      closeModal();
+
+      const stats = getStats(u.questions);
+      playSound(stats.correct >= stats.total * 0.7 ? 'celebrate' : 'correct');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã nộp ${u.code}! Đúng ${stats.correct}/${stats.total} câu (${stats.score10}/10 điểm).`, 'success');
+
+      // Automatically send result to Google Sheet
+      syncUnitResultToSheet(unitId, false);
+    }
+
+    function startMistakeRetry() {
+      const wrongQs = getWrongQuestions();
+      if (wrongQs.length === 0) return;
+      playSound('click');
+      state.mistakeRetryIds = wrongQs.map(q => q.id);
+      state.mistakeRetryTimer = { startedAt: Date.now(), activeSeconds: 0 };
+      state.mistakeSync = null;
+      wrongQs.forEach(q => {
+        state.responses[q.id] = { value: q.type === 'order' ? [] : '', checked: false, isCorrect: false };
+      });
+      saveState();
+      render();
+      showToast('Đã ẩn đáp án! Hãy làm lại các câu sai rồi bấm “Nộp bài ôn tập” nhé.', 'info');
+    }
+
+    function submitMistakeRetry() {
+      const retryQs = getAllQuestions().filter(q => state.mistakeRetryIds.includes(q.id));
+      if (retryQs.length === 0) return;
+      syncVisibleFillInputs(retryQs);
+
+      let correctCount = 0;
+      retryQs.forEach(q => {
+        const existing = state.responses[q.id] || { value: '' };
+        const ok = evaluateQuestion(q, existing.value);
+        if (ok) correctCount++;
+        state.responses[q.id] = {
+          value: existing.value !== undefined ? existing.value : '',
+          checked: true,
+          isCorrect: ok
+        };
+      });
+
+      state.mistakeRetryIds = [];
+      saveState();
+      playSound(correctCount === retryQs.length ? 'celebrate' : 'correct');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã nộp bài ôn tập: đúng ${correctCount}/${retryQs.length} câu!`, 'success');
+
+      // Sync retry session to Google Sheet as well
+      syncMistakeRetryToSheet(retryQs, correctCount);
+    }
+
+    /**
+     * =========================================================================
+     * 10. CUSTOM MODALS (Report Card & Reset Confirmation)
+     * =========================================================================
+     */
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const card = document.getElementById('modal-card');
+      if (!overlay || !card) return;
+      card.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    function openReportModal() {
+      if (!state.isLoggedIn) return;
+      playSound('click');
+      const allQs = getAllQuestions();
+      const overall = getStats(allQs);
+
+      const unitRows = UNITS_DATA.map(u => {
+        const s = getStats(u.questions);
+        const submitted = isUnitSubmitted(u.id);
+        const t = state.unitTimers[u.id];
+        const sync = state.sheetSync[u.id];
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${u.emoji}</span>
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">${u.code}: ${u.titleEn}</p>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                  ${submitted && t
+                    ? `Thực học: ${formatDurationVi(t.activeSeconds)} · Tổng: ${formatDurationVi(t.elapsedSeconds)}`
+                    : u.titleVi}
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 self-end sm:self-center">
+              ${submitted ? `
+                <span class="px-3 py-1 rounded-xl text-sm font-extrabold bg-emerald-100 text-emerald-800">
+                  Đúng ${s.correct}/${s.total} (${s.score10}đ)
+                </span>
+                ${sync && sync.status === 'sent' ? '<span class="text-xs font-bold text-sky-700 bg-sky-100 px-2 py-1 rounded-lg">☁️ Đã gửi Sheet</span>' : ''}
+              ` : `
+                <span class="px-3 py-1 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-600">
+                  Chưa nộp (Chọn ${s.answered}/${s.total})
+                </span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const submittedCount = UNITS_DATA.filter(u => isUnitSubmitted(u.id)).length;
+
+      openModal(`
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+              Bảng tổng kết học tập
+            </span>
+            <h2 class="text-2xl font-black text-slate-900">Phiếu Kết Quả Ôn Tập</h2>
+            <p class="text-slate-600 font-medium mt-1 text-sm sm:text-base">
+              Họ tên: <strong class="text-slate-900">${escapeHtml(state.studentName)}</strong> ·
+              Lớp: <strong class="text-slate-900">${escapeHtml(state.studentClass)}</strong><br/>
+              Trường: <strong class="text-slate-900">${escapeHtml(state.studentSchool)}</strong> ·
+              Tổng thực học: <strong class="text-indigo-700">${formatDurationVi(state.totalActiveSeconds)}</strong>
+            </p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition" aria-label="Đóng">
+            ✕
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+            <p class="text-xs sm:text-sm font-bold text-sky-700">Đã nộp bài</p>
+            <p class="text-2xl sm:text-3xl font-black text-sky-900 mt-1">${submittedCount}<span class="text-base font-bold text-sky-600">/5 Unit</span></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <p class="text-xs sm:text-sm font-bold text-emerald-700">Trả lời đúng</p>
+            <p class="text-2xl sm:text-3xl font-black text-emerald-900 mt-1">${overall.correct}<span class="text-base font-bold text-emerald-600">/${overall.checked || 0}</span></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+            <p class="text-xs sm:text-sm font-bold text-amber-700">Điểm tổng (150 câu)</p>
+            <p class="text-2xl sm:text-3xl font-black text-amber-900 mt-1">${overall.score10}<span class="text-base font-bold text-amber-600">/10</span></p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 mb-6">
+          ${unitRows}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <button onclick="confirmResetAll()" class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm sm:text-base border border-rose-200 transition">
+            Xóa toàn bộ bài làm
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button onclick="copyResultSummary()" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
+              Sao chép kết quả
+            </button>
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition">
+              Đóng
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function copyResultSummary() {
+      const overall = getStats(getAllQuestions());
+      const lines = [
+        'KẾT QUẢ ÔN TẬP HỌC KÌ I – TIẾNG ANH 11 (GLOBAL SUCCESS)',
+        `Họ và tên: ${state.studentName} | Lớp: ${state.studentClass} | Trường: ${state.studentSchool}`,
+        `Tổng thời gian thực ôn tập: ${formatDurationVi(state.totalActiveSeconds)}`,
+        `Tổng đã nộp: ${overall.checked}/${overall.total} câu | Đúng: ${overall.correct}/${overall.total} (${overall.score10}/10 điểm)`,
+        '--- Chi tiết từng Unit ---'
+      ];
+      UNITS_DATA.forEach(u => {
+        const s = getStats(u.questions);
+        const t = state.unitTimers[u.id];
+        if (isUnitSubmitted(u.id)) {
+          const timeInfo = t ? ` | Thực học: ${formatDurationVi(t.activeSeconds)} | Tổng TG: ${formatDurationVi(t.elapsedSeconds)}` : '';
+          lines.push(`${u.code} (${u.titleEn}): Đúng ${s.correct}/${s.total} (${s.score10}/10đ)${timeInfo}`);
+        } else {
+          lines.push(`${u.code} (${u.titleEn}): Chưa nộp (Đã chọn ${s.answered}/${s.total} câu)`);
+        }
+      });
+      const text = lines.join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Đã sao chép phiếu kết quả vào bộ nhớ tạm!', 'success');
+      } catch (err) {
+        showToast('Không thể sao chép tự động trên trình duyệt này.', 'error');
+      }
+    }
+
+    function confirmResetUnit(unitId) {
+      const u = UNITS_DATA.find(item => item.id === unitId);
+      if (!u) return;
+      openModal(`
+        <div class="text-center py-2">
+          <div class="w-16 h-16 rounded-3xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-3xl mb-4">🔄</div>
+          <h3 class="text-2xl font-black text-slate-900 mb-2">Làm lại ${u.code}?</h3>
+          <p class="text-slate-600 text-base sm:text-lg mb-6">
+            Toàn bộ câu trả lời và bộ đếm thời gian của <strong>${u.code} – ${u.titleEn}</strong> sẽ được đặt lại từ đầu.
+          </p>
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="closeModal()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base transition">
+              Hủy bỏ
+            </button>
+            <button onclick="executeResetUnit(${unitId})" class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-md transition">
+              Đồng ý làm lại
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetUnit(unitId) {
+      const u = UNITS_DATA.find(item => item.id === unitId);
+      if (u) {
+        u.questions.forEach(q => {
+          delete state.responses[q.id];
+        });
+        delete state.submittedUnits[unitId];
+        delete state.sheetSync[unitId];
+        state.unitTimers[unitId] = {
+          startedAt: Date.now(),
+          submittedAt: null,
+          activeSeconds: 0,
+          elapsedSeconds: 0
+        };
+        saveState();
+      }
+      state.currentIndex = 0;
+      closeModal();
+      render();
+      showToast(`Đã làm mới ${u.code}! Thời gian làm bài mới đã bắt đầu tính.`, 'info');
+    }
+
+    function confirmResetAll() {
+      openModal(`
+        <div class="text-center py-2">
+          <div class="w-16 h-16 rounded-3xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-3xl mb-4">⚠️</div>
+          <h3 class="text-2xl font-black text-slate-900 mb-2">Xóa toàn bộ 150 câu đã làm?</h3>
+          <p class="text-slate-600 text-base sm:text-lg mb-6">
+            Hành động này sẽ đặt lại toàn bộ bài làm của cả 5 Units (vẫn giữ thông tin đăng nhập của bạn).
+          </p>
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="closeModal()" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base transition">
+              Quay lại
+            </button>
+            <button onclick="executeResetAll()" class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-md transition">
+              Xóa toàn bộ
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetAll() {
+      state.responses = {};
+      state.submittedUnits = {};
+      state.unitTimers = {};
+      state.sheetSync = {};
+      state.mistakeRetryIds = [];
+      state.mistakeSync = null;
+      state.currentIndex = 0;
+      saveState();
+      closeModal();
+      goHome();
+      showToast('Đã đặt lại toàn bộ 150 câu ôn tập!', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 11. VIEW: MANDATORY LOGIN SCREEN
+     * =========================================================================
+     */
+    function renderLoginView() {
+      return `
+        <section class="max-w-xl mx-auto mt-2 sm:mt-6">
+          <div class="bg-white rounded-3xl border-2 border-indigo-100 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-500 p-6 sm:p-8 text-white text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mx-auto flex items-center justify-center text-4xl mb-3 shadow-sm">
+                🎓
+              </div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs sm:text-sm font-extrabold tracking-wide mb-2">
+                GLOBAL SUCCESS 11 · UNITS 1–5 · 150 CÂU
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black leading-tight">
+                ĐĂNG NHẬP ÔN TẬP HỌC KÌ I
+              </h2>
+              <p class="text-sky-50 text-sm sm:text-base font-medium mt-1.5">
+                Học sinh bắt buộc nhập chính xác thông tin để hệ thống ghi nhận thời gian ôn tập và gửi kết quả cho giáo viên.
+              </p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="p-6 sm:p-8 space-y-5">
+              ${state.loginError ? `
+                <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-800 font-bold text-sm sm:text-base flex items-start gap-2.5">
+                  <span>⚠️</span>
+                  <span>${escapeHtml(state.loginError)}</span>
+                </div>
+              ` : ''}
+
+              <div>
+                <label for="login-name" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                  Họ và tên đầy đủ <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  id="login-name"
+                  type="text"
+                  required
+                  value="${escapeHtml(state.studentName)}"
+                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  autocomplete="name"
+                  class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-900 font-bold ${fs('text-lg', 'text-xl')} outline-none transition"
+                />
+                <p class="text-xs text-slate-500 font-medium mt-1">Ghi rõ họ và tên có dấu tiếng Việt (ít nhất 2 từ).</p>
+              </div>
+
+              <div>
+                <label for="login-class" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                  Lớp <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  id="login-class"
+                  type="text"
+                  required
+                  value="${escapeHtml(state.studentClass)}"
+                  placeholder="Ví dụ: 11A1"
+                  class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-900 font-bold ${fs('text-lg', 'text-xl')} outline-none transition uppercase"
+                />
+              </div>
+
+              <div>
+                <label for="login-school" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                  Trường <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  id="login-school"
+                  type="text"
+                  required
+                  value="${escapeHtml(state.studentSchool)}"
+                  placeholder="Ví dụ: THPT Lạng Giang số 1"
+                  class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-900 font-bold ${fs('text-lg', 'text-xl')} outline-none transition"
+                />
+              </div>
+
+              <label class="flex items-start gap-3 p-4 rounded-2xl bg-sky-50/80 border border-sky-200 cursor-pointer select-none">
+                <input
+                  id="login-confirm"
+                  type="checkbox"
+                  class="mt-1 w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0"
+                />
+                <span class="text-sm sm:text-base font-semibold text-slate-700 leading-snug">
+                  Tôi xác nhận đã nhập chính xác <strong>Họ và tên, Lớp, Trường</strong> để lưu kết quả làm bài và thời gian ôn tập.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-black ${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} shadow-lg hover:shadow-xl transition active:scale-[0.99]"
+              >
+                Vào ôn tập ngay →
+              </button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 12. RENDERERS (QUESTION CARD, HOME, UNIT, MISTAKES)
+     * =========================================================================
+     */
+    function getActiveQuestionsList() {
+      if (state.view === 'mistakes') {
+        if (state.mistakeRetryIds.length > 0) {
+          return getAllQuestions().filter(q => state.mistakeRetryIds.includes(q.id));
+        }
+        return getWrongQuestions();
+      }
+      const unit = UNITS_DATA.find(u => u.id === state.activeUnitId) || UNITS_DATA[0];
+      if (state.levelFilter === 'ALL') return unit.questions;
+      return unit.questions.filter(q => q.level === state.levelFilter);
+    }
+
+    function setLevelFilter(level) {
+      playSound('click');
+      state.levelFilter = level;
+      state.currentIndex = 0;
+      render();
+    }
+
+    function setDisplayMode(mode) {
+      playSound('click');
+      state.displayMode = mode;
+      render();
+    }
+
+    function jumpToQuestion(idx) {
+      playSound('click');
+      state.currentIndex = idx;
+      render();
+    }
+
+    function toggleUnitSummary() {
+      playSound('click');
+      state.showSummary = !state.showSummary;
+      render();
+    }
+
+    function renderPromptWithBlank(promptText, filledWord = null, isChecked = false, isCorrect = false) {
+      const safe = escapeHtml(promptText);
+      const blankStyle = filledWord
+        ? (isChecked
+            ? (isCorrect
+                ? 'bg-emerald-100 text-emerald-900 border-emerald-400'
+                : 'bg-rose-100 text-rose-900 border-rose-400')
+            : 'bg-indigo-100 text-indigo-900 border-indigo-400')
+        : 'bg-amber-50 text-amber-700 border-amber-300 border-dashed';
+
+      const blankContent = filledWord ? escapeHtml(filledWord) : '________';
+      const blankHtml = `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl border-2 font-extrabold align-baseline ${blankStyle}">${blankContent}</span>`;
+      return safe.replace(/_{4,}/g, blankHtml);
+    }
+
+    function renderQuestionCard(q, indexLabel, unitTheme) {
+      const r = state.responses[q.id] || {};
+      const isChecked = Boolean(r.checked);
+      const isCorrect = Boolean(r.isCorrect);
+      const answered = hasAnswered(q, r);
+
+      const levelColors = {
+        'Nhận biết': 'bg-sky-100 text-sky-800 border-sky-200',
+        'Thông hiểu': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Vận dụng': 'bg-purple-100 text-purple-800 border-purple-200',
+        'Tổng hợp': 'bg-emerald-100 text-emerald-800 border-emerald-200'
+      };
+
+      const cardBorder = isChecked
+        ? (isCorrect ? 'border-emerald-300 ring-2 ring-emerald-100' : 'border-rose-300 ring-2 ring-rose-100')
+        : 'border-slate-200';
+
+      let bodyHtml = '';
+
+      if (q.type === 'mcq' || q.type === 'synonym' || q.type === 'cloze') {
+        const selectedOpt = q.options.find(o => o.k === r.value);
+        const promptDisplay = q.type === 'synonym'
+          ? q.promptHtml
+          : renderPromptWithBlank(q.prompt, selectedOpt ? selectedOpt.t : null, isChecked, isCorrect);
+
+        bodyHtml = `
+          ${q.instruction ? `<p class="${fs('text-base', 'text-lg')} font-semibold text-indigo-700 mb-2">${escapeHtml(q.instruction)}</p>` : ''}
+          <div class="${fs('text-xl sm:text-2xl', 'text-2xl sm:text-3xl')} font-bold text-slate-900 leading-relaxed mb-6 ${q.type === 'cloze' ? 'bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200' : ''}">
+            ${promptDisplay}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            ${q.options.map(opt => {
+              const isSelected = r.value === opt.k;
+              const isRightOpt = opt.k === q.answer;
+              let btnClass = 'bg-white hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+              let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+
+              if (isChecked) {
+                if (isRightOpt) {
+                  btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+                  badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+                } else if (isSelected && !isRightOpt) {
+                  btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+                  badgeClass = 'bg-rose-600 text-white border-rose-600';
+                } else {
+                  btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                }
+              } else if (isSelected) {
+                btnClass = 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-200 shadow-sm';
+                badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectOption('${q.id}', '${opt.k}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="w-full text-left p-4 rounded-2xl border-2 transition-all duration-150 flex items-center gap-3.5 ${btnClass} ${isChecked ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+                >
+                  <span class="w-10 h-10 rounded-xl border font-black flex items-center justify-center shrink-0 text-lg ${badgeClass}">
+                    ${opt.k}
+                  </span>
+                  <span class="${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} font-semibold leading-snug">
+                    ${escapeHtml(opt.t)}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'match') {
+        const selectedOpt = q.options.find(o => o.k === r.value);
+        bodyHtml = `
+          <p class="${fs('text-base', 'text-lg')} font-semibold text-indigo-700 mb-3">${escapeHtml(q.instruction || 'Chọn vế phù hợp.')}</p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-sky-50 to-indigo-50 border-2 border-indigo-100 mb-6">
+            <div class="flex-1 bg-white px-4 py-3 rounded-xl border border-indigo-200 shadow-sm ${fs('text-xl sm:text-2xl', 'text-2xl sm:text-3xl')} font-extrabold text-slate-900">
+              ${escapeHtml(q.left)}
+            </div>
+            <div class="text-center text-2xl sm:text-3xl font-black text-indigo-500 select-none">→</div>
+            <div class="flex-1 px-4 py-3 rounded-xl border-2 ${selectedOpt ? 'bg-indigo-600 text-white border-indigo-600 font-bold' : 'bg-white/70 border-dashed border-indigo-300 text-slate-400 font-semibold'} ${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} text-center">
+              ${selectedOpt ? escapeHtml(selectedOpt.t) : 'Chọn vế bên dưới...'}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${q.options.map(opt => {
+              const isSelected = r.value === opt.k;
+              const isRightOpt = opt.k === q.answer;
+              let btnClass = 'bg-white hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+              let badgeClass = 'bg-slate-100 text-slate-700';
+
+              if (isChecked) {
+                if (isRightOpt) {
+                  btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
+                  badgeClass = 'bg-emerald-600 text-white';
+                } else if (isSelected && !isRightOpt) {
+                  btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+                  badgeClass = 'bg-rose-600 text-white';
+                } else {
+                  btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                }
+              } else if (isSelected) {
+                btnClass = 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-200';
+                badgeClass = 'bg-indigo-600 text-white';
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectOption('${q.id}', '${opt.k}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="p-4 rounded-2xl border-2 transition-all flex items-center gap-3 text-left ${btnClass} ${isChecked ? 'cursor-default' : 'cursor-pointer active:scale-[0.98]'}"
+                >
+                  <span class="w-9 h-9 rounded-xl font-black flex items-center justify-center shrink-0 ${badgeClass}">${opt.k}</span>
+                  <span class="${fs('text-lg', 'text-xl')} font-bold leading-snug">${escapeHtml(opt.t)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'card') {
+        const selectedOpt = q.options.find(o => o.k === r.value);
+        bodyHtml = `
+          <p class="${fs('text-base', 'text-lg')} font-semibold text-indigo-700 mb-3">Bấm chọn 1 thẻ từ phù hợp để điền vào chỗ trống:</p>
+          <div class="${fs('text-xl sm:text-2xl', 'text-2xl sm:text-3xl')} font-bold text-slate-900 leading-relaxed mb-6 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            ${renderPromptWithBlank(q.prompt, selectedOpt ? selectedOpt.t : null, isChecked, isCorrect)}
+          </div>
+          <div class="flex flex-wrap gap-3">
+            ${q.options.map(opt => {
+              const isSelected = r.value === opt.k;
+              const isRightOpt = opt.k === q.answer;
+              let btnClass = 'bg-white hover:bg-amber-50 border-slate-300 hover:border-amber-400 text-slate-800 shadow-sm';
+              if (isChecked) {
+                if (isRightOpt) btnClass = 'bg-emerald-600 border-emerald-600 text-white shadow-md';
+                else if (isSelected && !isRightOpt) btnClass = 'bg-rose-500 border-rose-500 text-white';
+                else btnClass = 'bg-slate-100 border-slate-200 text-slate-400';
+              } else if (isSelected) {
+                btnClass = 'bg-indigo-600 border-indigo-600 text-white shadow-md scale-[1.02]';
+              }
+              return `
+                <button
+                  type="button"
+                  onclick="selectOption('${q.id}', '${opt.k}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="px-5 py-3.5 rounded-2xl border-2 font-extrabold transition-all flex items-center gap-2.5 ${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} ${btnClass} ${isChecked ? 'cursor-default' : 'cursor-pointer active:scale-95'}"
+                >
+                  <span class="opacity-80 font-black">${opt.k}.</span>
+                  <span>${escapeHtml(opt.t)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.type === 'fill') {
+        const val = typeof r.value === 'string' ? r.value : '';
+        bodyHtml = `
+          ${q.instruction ? `<p class="${fs('text-base', 'text-lg')} font-semibold text-indigo-700 mb-2">${escapeHtml(q.instruction)}</p>` : ''}
+          <div class="${fs('text-xl sm:text-2xl', 'text-2xl sm:text-3xl')} font-bold text-slate-900 leading-relaxed mb-5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            ${renderPromptWithBlank(q.prompt, val.trim() ? val.trim() : null, isChecked, isCorrect)}
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <input
+              id="input-${q.id}"
+              type="text"
+              value="${escapeHtml(val)}"
+              ${isChecked ? 'disabled' : ''}
+              oninput="updateFillInput('${q.id}', this.value)"
+              placeholder="Nhập đáp án tiếng Anh vào đây..."
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              class="flex-1 px-5 py-4 rounded-2xl border-2 font-bold ${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} outline-none transition ${
+                isChecked
+                  ? (isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900')
+                  : 'bg-white border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 text-slate-900'
+              }"
+            />
+          </div>
+          ${!isChecked ? `<p class="text-sm text-slate-500 font-medium mt-2">💡 Đáp án sẽ tự động lưu. Bạn sẽ xem điểm và đáp án chi tiết sau khi bấm <strong>Nộp bài</strong>.</p>` : ''}
+        `;
+      } else if (q.type === 'order') {
+        const chosen = Array.isArray(r.value) ? r.value : [];
+        bodyHtml = `
+          <p class="${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} font-bold text-indigo-700 mb-3">
+            ${escapeHtml(q.instruction)} <span class="font-medium text-slate-500">(Bấm lần lượt từng câu theo thứ tự 1 → 2 → 3)</span>
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-50/70 border-2 border-indigo-100 mb-4">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span class="font-extrabold text-slate-700 ${fs('text-base', 'text-lg')}">Thứ tự:</span>
+              ${[0, 1, 2].map(slotIdx => {
+                const letter = chosen[slotIdx];
+                let slotCls = 'bg-white border-dashed border-slate-300 text-slate-400';
+                if (letter) {
+                  if (isChecked) {
+                    slotCls = letter === q.answer[slotIdx]
+                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                      : 'bg-rose-500 border-rose-500 text-white';
+                  } else {
+                    slotCls = 'bg-indigo-600 border-indigo-600 text-white shadow-sm';
+                  }
+                }
+                return `
+                  <span class="w-11 h-11 rounded-xl border-2 font-black text-lg flex items-center justify-center ${slotCls}">
+                    ${letter || (slotIdx + 1)}
+                  </span>
+                  ${slotIdx < 2 ? '<span class="text-xl font-black text-indigo-400">→</span>' : ''}
+                `;
+              }).join('')}
+            </div>
+            ${!isChecked && chosen.length > 0 ? `
+              <button
+                type="button"
+                onclick="clearOrder('${q.id}')"
+                class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 text-slate-700 hover:text-rose-700 font-bold text-sm transition"
+              >
+                ↺ Chọn lại
+              </button>
+            ` : ''}
+          </div>
+          <div class="space-y-3">
+            ${q.items.map(item => {
+              const posIdx = chosen.indexOf(item.k);
+              const isPicked = posIdx !== -1;
+              let itemCls = 'bg-white hover:bg-sky-50 border-slate-200 hover:border-sky-400 text-slate-800';
+              let badgeCls = 'bg-slate-100 text-slate-700 border-slate-200';
+              if (isChecked) {
+                itemCls = isPicked ? 'bg-slate-50 border-slate-300 text-slate-800' : 'bg-slate-50 border-slate-200 text-slate-500';
+                badgeCls = isPicked
+                  ? (q.answer[posIdx] === item.k ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-500')
+                  : 'bg-slate-200 text-slate-600 border-slate-300';
+              } else if (isPicked) {
+                itemCls = 'bg-indigo-50 border-indigo-500 text-indigo-950 ring-2 ring-indigo-200 shadow-sm';
+                badgeCls = 'bg-indigo-600 text-white border-indigo-600';
+              }
+              return `
+                <button
+                  type="button"
+                  onclick="toggleOrderItem('${q.id}', '${item.k}')"
+                  ${isChecked ? 'disabled' : ''}
+                  class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start sm:items-center gap-3.5 ${itemCls} ${isChecked ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+                >
+                  <span class="w-10 h-10 rounded-xl border font-black flex items-center justify-center shrink-0 text-lg ${badgeCls}">
+                    ${item.k}
+                  </span>
+                  <span class="flex-1 ${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} font-semibold leading-snug">
+                    ${escapeHtml(item.t)}
+                  </span>
+                  ${isPicked ? `
+                    <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-black shrink-0 ${isChecked ? (q.answer[posIdx] === item.k ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') : 'bg-indigo-600 text-white'}">
+                      #${posIdx + 1}
+                    </span>
+                  ` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const feedbackHtml = isChecked ? `
+        <div class="mt-6 p-4 sm:p-5 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl sm:text-3xl leading-none">${isCorrect ? '🎉' : '💡'}</span>
+            <div>
+              <p class="${fs('text-lg sm:text-xl', 'text-xl sm:text-2xl')} font-black">
+                ${isCorrect ? 'Chính xác! Làm tốt lắm!' : (answered ? 'Chưa chính xác! Xem đáp án chuẩn nhé:' : 'Bạn đã bỏ trống câu này! Xem đáp án chuẩn nhé:')}
+              </p>
+              <p class="${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} font-semibold mt-1">
+                Đáp án đúng: <span class="px-2.5 py-0.5 rounded-lg ${isCorrect ? 'bg-emerald-200/80 text-emerald-950' : 'bg-white text-rose-800 border border-rose-200'} font-extrabold">${escapeHtml(getCorrectAnswerLabel(q))}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <article class="bg-white rounded-3xl border-2 ${cardBorder} shadow-soft p-5 sm:p-7 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-black ${fs('text-sm sm:text-base', 'text-base sm:text-lg')}">
+                ${escapeHtml(indexLabel || q.num)}
+              </span>
+              <span class="px-3 py-1 rounded-xl border font-bold text-xs sm:text-sm ${levelColors[q.level] || 'bg-slate-100 text-slate-700'}">
+                ${escapeHtml(q.level)}
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">
+                ${escapeHtml(q.tag)}
+              </span>
+            </div>
+            ${isChecked ? `
+              <span class="px-3 py-1 rounded-full font-extrabold text-sm ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Đúng' : '✕ Sai'}
+              </span>
+            ` : `
+              <span class="px-3 py-1 rounded-full font-bold text-xs sm:text-sm ${answered ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-500'}">
+                ${answered ? '✓ Đã trả lời' : 'Chưa trả lời'}
+              </span>
+            `}
+          </div>
+
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 13. VIEW: HOME DASHBOARD
+     * =========================================================================
+     */
+    function renderHomeView() {
+      const allQs = getAllQuestions();
+      const overall = getStats(allQs);
+      const wrongCount = getWrongQuestions().length;
+      const submittedUnitsCount = UNITS_DATA.filter(u => isUnitSubmitted(u.id)).length;
+
+      const unitCardsHtml = UNITS_DATA.map(u => {
+        const s = getStats(u.questions);
+        const submitted = isUnitSubmitted(u.id);
+        const t = state.unitTimers[u.id];
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-xl hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r ${u.theme.gradient} p-5 text-white">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-black tracking-wide">
+                  ${u.code} · 30 CÂU
+                </span>
+                <span class="text-3xl">${u.emoji}</span>
+              </div>
+              <h3 class="${fs('text-xl sm:text-2xl', 'text-2xl sm:text-3xl')} font-black leading-tight">
+                ${u.titleEn}
+              </h3>
+              <p class="text-white/90 font-semibold ${fs('text-sm sm:text-base', 'text-base sm:text-lg')} mt-1">
+                ${u.titleVi}
+              </p>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between text-sm sm:text-base font-bold mb-2">
+                  ${submitted ? `
+                    <span class="text-emerald-700">✓ Đã nộp bài</span>
+                    <span class="${u.theme.text}">Đúng: ${s.correct}/${s.total} (${s.score10}đ)</span>
+                  ` : `
+                    <span class="text-slate-600">Đã trả lời: <strong class="text-slate-900">${s.answered}/${s.total}</strong></span>
+                    <span class="text-slate-500 text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-slate-100">Chưa nộp</span>
+                  `}
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="${u.theme.bar} h-full rounded-full transition-all duration-500" style="width: ${submitted ? 100 : s.answeredPct}%"></div>
+                </div>
+                ${t && t.activeSeconds > 0 ? `
+                  <p class="text-xs sm:text-sm text-indigo-700 font-bold mt-2.5">
+                    ⏱ Thực học: ${formatDurationVi(t.activeSeconds)}${submitted ? ` · Tổng TG: ${formatDurationVi(t.elapsedSeconds)}` : ''}
+                  </p>
+                ` : `
+                  <p class="text-sm text-slate-500 mt-3 line-clamp-2">
+                    <strong>Trọng tâm:</strong> ${escapeHtml(u.summary.grammar)}
+                  </p>
+                `}
+              </div>
+
+              <button
+                onclick="openUnit(${u.id})"
+                class="w-full py-3.5 px-4 rounded-2xl ${u.theme.btn} font-extrabold ${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} shadow-sm transition active:scale-95 flex items-center justify-center gap-2"
+              >
+                <span>${submitted ? 'Xem kết quả & đáp án' : (s.answered === 0 ? 'Bắt đầu làm bài' : 'Tiếp tục làm bài')}</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="bg-gradient-to-br from-indigo-600 via-sky-600 to-teal-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-7 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-extrabold mb-3">
+                <span>✨ GLOBAL SUCCESS 11</span>
+                <span>·</span>
+                <span>UNITS 1–5</span>
+                <span>·</span>
+                <span>150 CÂU CHUẨN</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-2">
+                ÔN TẬP HỌC KÌ I – TIẾNG ANH 11
+              </h2>
+              <p class="text-sky-50 ${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} font-medium">
+                Hoàn thành từng Unit và bấm <strong>Nộp bài</strong> để xem đáp án chuẩn và tự động gửi kết quả lên Google Sheet của giáo viên.
+              </p>
+            </div>
+
+            <!-- Logged-in Student Profile Card -->
+            <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 w-full lg:w-80 shrink-0 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-100">Thông tin học sinh</span>
+                <button
+                  onclick="confirmLogout()"
+                  class="text-xs font-extrabold bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded-lg transition"
+                >
+                  Đổi tài khoản
+                </button>
+              </div>
+              <p class="text-lg font-black leading-snug">${escapeHtml(state.studentName)}</p>
+              <p class="text-sm font-bold text-sky-50">
+                Lớp: <span class="px-2 py-0.5 rounded-md bg-white/20">${escapeHtml(state.studentClass)}</span>
+              </p>
+              <p class="text-sm font-semibold text-sky-50">🏫 ${escapeHtml(state.studentSchool)}</p>
+              <div class="pt-2 mt-2 border-t border-white/20 text-xs sm:text-sm font-bold text-amber-200 flex items-center justify-between">
+                <span>⏱ Thực ôn tập:</span>
+                <span id="home-active-time">${formatDurationVi(state.totalActiveSeconds)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 pt-5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex justify-between text-sm sm:text-base font-extrabold mb-1.5">
+                <span>Tiến độ nộp bài: ${submittedUnitsCount}/5 Unit (${overall.checked}/150 câu)</span>
+                <span>${overall.checked > 0 ? `Đúng ${overall.correct}/${overall.checked} câu đã nộp` : `Đã trả lời ${overall.answered}/150 câu`}</span>
+              </div>
+              <div class="w-full h-3.5 bg-black/20 rounded-full overflow-hidden">
+                <div class="bg-amber-300 h-full rounded-full transition-all duration-500" style="width: ${overall.answeredPct}%"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button
+                onclick="openMistakesView()"
+                class="px-4 py-2.5 rounded-2xl bg-white text-rose-700 hover:bg-rose-50 font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-1.5"
+              >
+                <span>🔁 Ôn câu sai</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-black">${wrongCount}</span>
+              </button>
+              <button
+                onclick="openReportModal()"
+                class="px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-sm sm:text-base shadow-sm transition"
+              >
+                🏆 Phiếu kết quả
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">Chọn chuyên đề ôn tập (5 Units)</h3>
+            <span class="text-sm font-bold text-slate-500 hidden sm:inline">Mỗi Unit gồm 25 câu + 5 câu Tổng hợp · Nộp bài để xem đáp án</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            ${unitCardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 14. VIEW: UNIT PRACTICE VIEW
+     * =========================================================================
+     */
+    function renderSheetSyncBadge(unitId) {
+      const sync = state.sheetSync[unitId];
+      if (!sync) return '';
+      if (sync.status === 'sending') {
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-extrabold">⏳ Đang gửi kết quả lên Google Sheet...</span>`;
+      }
+      if (sync.status === 'sent') {
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold">☁️ Đã gửi Google Sheet lúc ${escapeHtml(sync.syncedAt || '')} ✓</span>`;
+      }
+      if (sync.status === 'error') {
+        return `
+          <span class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs sm:text-sm font-extrabold">
+            <span>⚠️ Lỗi gửi Google Sheet</span>
+            <button type="button" onclick="syncUnitResultToSheet(${unitId}, true)" class="underline font-black text-rose-900 hover:text-rose-700">Thử gửi lại</button>
+          </span>
+        `;
+      }
+      if (sync.status === 'unconfigured') {
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold">ℹ️ Chưa gắn link Google Sheet (dán URL vào biến GOOGLE_SHEET_WEBAPP_URL)</span>`;
+      }
+      return '';
+    }
+
+    function renderUnitView() {
+      const unit = UNITS_DATA.find(u => u.id === state.activeUnitId) || UNITS_DATA[0];
+      ensureUnitTimerStarted(unit.id);
+      const unitStats = getStats(unit.questions);
+      const submitted = isUnitSubmitted(unit.id);
+      const timer = state.unitTimers[unit.id] || { activeSeconds: 0, elapsedSeconds: 0 };
+      const filteredQs = getActiveQuestionsList();
+      if (state.currentIndex >= filteredQs.length) state.currentIndex = 0;
+
+      const levels = [
+        { id: 'ALL', label: `Tất cả (${unit.questions.length})` },
+        { id: 'Nhận biết', label: 'Nhận biết (8)' },
+        { id: 'Thông hiểu', label: 'Thông hiểu (12)' },
+        { id: 'Vận dụng', label: 'Vận dụng (5)' },
+        { id: 'Tổng hợp', label: `Tổng hợp ${unit.id} (5)` }
+      ];
+
+      const summaryHtml = state.showSummary ? `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/25">
+          <div class="bg-white/95 text-slate-800 p-4 rounded-2xl shadow-sm">
+            <h4 class="font-black text-indigo-700 text-base sm:text-lg mb-1.5">📘 Ngữ pháp trọng tâm</h4>
+            <p class="${fs('text-base', 'text-lg')} leading-relaxed font-medium">${escapeHtml(unit.summary.grammar)}</p>
+          </div>
+          <div class="bg-white/95 text-slate-800 p-4 rounded-2xl shadow-sm">
+            <h4 class="font-black text-emerald-700 text-base sm:text-lg mb-1.5">💬 Everyday English</h4>
+            <p class="${fs('text-base', 'text-lg')} leading-relaxed font-semibold">${escapeHtml(unit.summary.everyday)}</p>
+          </div>
+          <div class="bg-white/95 text-slate-800 p-4 rounded-2xl shadow-sm">
+            <h4 class="font-black text-amber-700 text-base sm:text-lg mb-1.5">✍️ Writing</h4>
+            <p class="${fs('text-base', 'text-lg')} leading-relaxed font-medium">${escapeHtml(unit.summary.writing)}</p>
+          </div>
+        </div>
+      ` : '';
+
+      const submittedResultBanner = submitted ? `
+        <div class="bg-white rounded-3xl border-2 border-emerald-300 shadow-soft p-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shrink-0">🏆</div>
+            <div class="space-y-1">
+              <p class="text-sm font-extrabold uppercase tracking-wider text-emerald-700">Đã nộp bài ${unit.code}</p>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">
+                Đúng ${unitStats.correct}/${unitStats.total} câu · Điểm: <span class="text-emerald-600">${unitStats.score10}/10</span>
+              </h3>
+              <p class="text-sm text-slate-600 font-semibold">
+                ⏱ Thực ôn tập: <strong class="text-slate-900">${formatDurationVi(timer.activeSeconds)}</strong> ·
+                Tổng thời gian làm bài: <strong class="text-slate-900">${formatDurationVi(timer.elapsedSeconds)}</strong>
+              </p>
+              <div class="pt-1">${renderSheetSyncBadge(unit.id)}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="confirmResetUnit(${unit.id})"
+            class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm sm:text-base transition shrink-0"
+          >
+            🔄 Làm lại ${unit.code}
+          </button>
+        </div>
+      ` : `
+        <div class="bg-indigo-50/90 rounded-2xl border border-indigo-200 px-4 py-3 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-indigo-900 font-bold text-sm sm:text-base space-y-1">
+            <p class="flex items-center gap-2">
+              <span>🔒</span>
+              <span>Đáp án đang ẩn. Đã trả lời <strong>${unitStats.answered}/${unitStats.total} câu</strong> — bấm <strong>Nộp bài</strong> để chấm điểm & gửi kết quả!</span>
+            </p>
+            <p class="text-xs sm:text-sm text-indigo-700 font-extrabold">
+              ⏱ Thực học Unit này: <span id="live-unit-active">${formatClock(timer.activeSeconds)}</span> ·
+              Tổng thời gian mở bài: <span id="live-unit-elapsed">${formatClock(getUnitElapsedSeconds(unit.id))}</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="confirmSubmitUnit(${unit.id})"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow-sm transition shrink-0"
+          >
+            📩 Nộp bài ${unit.code}
+          </button>
+        </div>
+      `;
+
+      let questionsBodyHtml = '';
+      if (state.displayMode === 'focus') {
+        const currentQ = filteredQs[state.currentIndex];
+        const navDots = filteredQs.map((q, idx) => {
+          const r = state.responses[q.id];
+          const answered = hasAnswered(q, r);
+          let cls = 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400';
+          if (r && r.checked) {
+            cls = r.isCorrect
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else if (answered) {
+            cls = 'bg-indigo-600 text-white border-indigo-600';
+          }
+          if (idx === state.currentIndex) {
+            cls += ' ring-4 ring-amber-300 scale-105 font-black';
+          }
+          return `
+            <button
+              type="button"
+              onclick="jumpToQuestion(${idx})"
+              class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-center ${cls}"
+              title="${escapeHtml(q.num)}"
+            >
+              ${idx + 1}
+            </button>
+          `;
+        }).join('');
+
+        questionsBodyHtml = `
+          <div class="mb-5">
+            ${currentQ ? renderQuestionCard(currentQ, `${currentQ.num} (${state.currentIndex + 1}/${filteredQs.length})`, unit.theme) : ''}
+          </div>
+
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button
+              type="button"
+              onclick="jumpToQuestion(${Math.max(0, state.currentIndex - 1)})"
+              ${state.currentIndex === 0 ? 'disabled' : ''}
+              class="flex-1 sm:flex-none px-5 sm:px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-100 disabled:opacity-40 border-2 border-slate-200 text-slate-800 font-extrabold ${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} shadow-sm transition"
+            >
+              ← Câu trước
+            </button>
+
+            <span class="hidden sm:inline font-black text-slate-500 text-lg">
+              Câu ${state.currentIndex + 1} / ${filteredQs.length}
+            </span>
+
+            ${state.currentIndex >= filteredQs.length - 1 && !submitted ? `
+              <button
+                type="button"
+                onclick="confirmSubmitUnit(${unit.id})"
+                class="flex-1 sm:flex-none px-5 sm:px-7 py-3.5 rounded-2xl ${unit.theme.btn} font-extrabold ${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} shadow-md transition"
+              >
+                📩 Nộp bài ${unit.code}
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="jumpToQuestion(${Math.min(filteredQs.length - 1, state.currentIndex + 1)})"
+                ${state.currentIndex >= filteredQs.length - 1 ? 'disabled' : ''}
+                class="flex-1 sm:flex-none px-5 sm:px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold ${fs('text-base sm:text-lg', 'text-lg sm:text-xl')} shadow-md transition"
+              >
+                Câu tiếp →
+              </button>
+            `}
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="font-extrabold text-slate-800 text-base">Bảng chuyển nhanh câu hỏi</h4>
+              <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-slate-500">
+                ${submitted ? `
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Đúng</span>
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Sai</span>
+                ` : `
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span> Đã trả lời</span>
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Chưa trả lời</span>
+                `}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${navDots}
+            </div>
+            ${!submitted ? `
+              <div class="mt-5 pt-4 border-t border-slate-100 flex justify-center">
+                <button
+                  type="button"
+                  onclick="confirmSubmitUnit(${unit.id})"
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-2xl ${unit.theme.btn} font-black text-base sm:text-lg shadow-md hover:shadow-lg transition active:scale-95"
+                >
+                  📩 Nộp bài ${unit.code} (${unitStats.answered}/${unitStats.total} câu đã trả lời)
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        questionsBodyHtml = `
+          <div class="space-y-5">
+            ${filteredQs.map((q) => renderQuestionCard(q, q.num, unit.theme)).join('')}
+          </div>
+          ${!submitted ? `
+            <div class="mt-7 flex justify-center">
+              <button
+                type="button"
+                onclick="confirmSubmitUnit(${unit.id})"
+                class="w-full sm:w-auto px-9 py-4 rounded-2xl ${unit.theme.btn} font-black text-lg sm:text-xl shadow-lg hover:shadow-xl transition active:scale-95"
+              >
+                📩 Nộp bài ${unit.code} (${unitStats.answered}/${unitStats.total} câu đã trả lời)
+              </button>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button
+            onclick="goHome()"
+            class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-extrabold text-base shadow-sm transition flex items-center gap-2"
+          >
+            <span>←</span>
+            <span>Trang chủ</span>
+          </button>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+            ${UNITS_DATA.map(u => `
+              <button
+                onclick="openUnit(${u.id})"
+                class="px-3.5 py-2 rounded-xl font-extrabold text-sm transition shrink-0 ${
+                  u.id === unit.id
+                    ? `bg-gradient-to-r ${u.theme.gradient} text-white shadow-sm`
+                    : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200'
+                }"
+              >
+                U${u.id}${isUnitSubmitted(u.id) ? ' ✓' : ''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <section class="bg-gradient-to-r ${unit.theme.gradient} rounded-3xl p-5 sm:p-6 text-white shadow-lg mb-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <span class="text-2xl sm:text-3xl">${unit.emoji}</span>
+                <span class="px-3 py-0.5 rounded-full bg-white/25 text-xs sm:text-sm font-black">${unit.code}</span>
+                <span class="px-3 py-0.5 rounded-full bg-black/20 text-xs sm:text-sm font-bold">
+                  ${submitted
+                    ? `Đã nộp · Đúng ${unitStats.correct}/${unitStats.total} (${unitStats.score10}đ)`
+                    : `Đã trả lời ${unitStats.answered}/${unitStats.total} · Chưa nộp bài`}
+                </span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black leading-tight">${unit.titleEn}</h2>
+              <p class="text-white/90 font-semibold text-base sm:text-lg">${unit.titleVi}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                onclick="toggleUnitSummary()"
+                class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-sm sm:text-base shadow-sm transition flex items-center gap-2"
+              >
+                <span>📖 ${state.showSummary ? 'Ẩn lý thuyết' : 'Xem lý thuyết Unit'}</span>
+              </button>
+              ${!submitted ? `
+                <button
+                  onclick="confirmSubmitUnit(${unit.id})"
+                  class="px-5 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-black text-sm sm:text-base shadow-sm transition"
+                >
+                  📩 Nộp bài
+                </button>
+              ` : `
+                <button
+                  onclick="confirmResetUnit(${unit.id})"
+                  class="px-4 py-2.5 rounded-2xl bg-black/20 hover:bg-black/30 text-white font-bold text-sm sm:text-base transition"
+                >
+                  🔄 Làm lại Unit
+                </button>
+              `}
+            </div>
+          </div>
+          ${summaryHtml}
+        </section>
+
+        ${submittedResultBanner}
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-2">
+            ${levels.map(lv => `
+              <button
+                onclick="setLevelFilter('${lv.id}')"
+                class="px-3.5 py-2 rounded-2xl font-extrabold text-sm sm:text-base transition border-2 ${
+                  state.levelFilter === lv.id
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+                }"
+              >
+                ${lv.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="inline-flex bg-white p-1 rounded-2xl border border-slate-200 shadow-sm self-start lg:self-auto">
+            <button
+              onclick="setDisplayMode('focus')"
+              class="px-4 py-2 rounded-xl font-extrabold text-sm transition ${
+                state.displayMode === 'focus' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
+              }"
+            >
+              Từng câu
+            </button>
+            <button
+              onclick="setDisplayMode('list')"
+              class="px-4 py-2 rounded-xl font-extrabold text-sm transition ${
+                state.displayMode === 'list' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'
+              }"
+            >
+              Xem danh sách
+            </button>
+          </div>
+        </div>
+
+        ${questionsBodyHtml}
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 15. VIEW: REVIEW MISTAKES VIEW
+     * =========================================================================
+     */
+    function renderMistakesView() {
+      const isRetrying = state.mistakeRetryIds.length > 0;
+      const listQs = isRetrying
+        ? getAllQuestions().filter(q => state.mistakeRetryIds.includes(q.id))
+        : getWrongQuestions();
+
+      if (listQs.length === 0) {
+        return `
+          <div class="bg-white rounded-3xl border border-emerald-200 shadow-soft p-8 sm:p-12 text-center max-w-2xl mx-auto">
+            <div class="text-6xl mb-4">🌟</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">Tuyệt vời! Không còn câu nào sai!</h2>
+            <p class="text-slate-600 text-lg mb-4">Bạn đã xử lý hết các câu làm sai trong các Unit đã nộp. Tiếp tục luyện các Unit còn lại nhé!</p>
+            ${state.mistakeSync && state.mistakeSync.status === 'sent' ? `
+              <p class="inline-block px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-sm mb-6">
+                ☁️ Đã gửi kết quả phiên ôn tập lên Google Sheet lúc ${escapeHtml(state.mistakeSync.syncedAt || '')} ✓
+              </p><br/>
+            ` : ''}
+            <button onclick="goHome()" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-lg shadow-md transition">
+              ← Quay về trang chủ
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <button onclick="goHome()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-extrabold text-base shadow-sm transition">
+            ← Trang chủ
+          </button>
+          <span class="px-4 py-2 rounded-2xl bg-rose-100 text-rose-800 font-extrabold text-base">
+            ${isRetrying
+              ? `Đang luyện lại ${listQs.length} câu · ⏱ <span id="live-retry-timer">${formatClock(state.mistakeRetryTimer.activeSeconds)}</span>`
+              : `Đang có ${listQs.length} câu cần ôn lại`}
+          </span>
+        </div>
+
+        <div class="bg-gradient-to-r from-rose-500 to-orange-500 rounded-3xl p-6 text-white shadow-lg mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black mb-1">🔁 Ôn tập các câu làm sai</h2>
+            <p class="text-rose-50 text-base sm:text-lg font-medium">
+              ${isRetrying
+                ? 'Hãy chọn lại đáp án cho tất cả câu bên dưới rồi bấm “Nộp bài ôn tập” để xem kết quả mới và lưu lên Google Sheet!'
+                : 'Xem lại các câu đã làm sai ở những Unit đã nộp, hoặc bấm nút bên cạnh để tự làm lại (ẩn đáp án).'}
+            </p>
+          </div>
+          ${isRetrying ? `
+            <button
+              onclick="submitMistakeRetry()"
+              class="px-6 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-black text-base shadow-md transition shrink-0"
+            >
+              📩 Nộp bài ôn tập
+            </button>
+          ` : `
+            <button
+              onclick="startMistakeRetry()"
+              class="px-6 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-rose-700 font-black text-base shadow-md transition shrink-0"
+            >
+              📝 Luyện làm lại (ẩn đáp án)
+            </button>
+          `}
+        </div>
+
+        <div class="space-y-5">
+          ${listQs.map(q => renderQuestionCard(q, `${q.unitCode} · ${q.num}`, q.unitTheme)).join('')}
+        </div>
+
+        ${isRetrying ? `
+          <div class="mt-7 flex justify-center">
+            <button
+              onclick="submitMistakeRetry()"
+              class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-lg sm:text-xl shadow-lg transition active:scale-95"
+            >
+              📩 Nộp bài ôn tập (${listQs.length} câu)
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 16. MAIN RENDER LOOP & INITIALIZATION
+     * =========================================================================
+     */
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      updateHeaderUI();
+
+      if (!state.isLoggedIn) {
+        root.innerHTML = renderLoginView();
+        return;
+      }
+
+      if (state.view === 'home') {
+        root.innerHTML = renderHomeView();
+      } else if (state.view === 'unit') {
+        root.innerHTML = renderUnitView();
+      } else if (state.view === 'mistakes') {
+        root.innerHTML = renderMistakesView();
+      }
+    }
+
+    window.addEventListener('load', () => {
+      loadState();
+      startStudyTimerLoop();
+      render();
+    });
+  </script>
+</body>
+</html>
